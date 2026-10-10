@@ -33,7 +33,10 @@ export interface ScoredVideo extends ScrapedVideo {
   flags: string[];
 }
 
-const SHORTLIST_SIZE = 15;
+// Default cutoff when the caller doesn't pick one. The Review Queue UI
+// lets staff switch between Top 10 / 20 / 30 — see buildShortlist's
+// `shortlistSize` param.
+const DEFAULT_SHORTLIST_SIZE = 20;
 
 // Rough follower brackets so a small account's ratio isn't judged against a
 // huge one's. Boundaries are a starting point — tune once real outcome data
@@ -89,7 +92,11 @@ function percentileRank(value: number, values: number[]): number {
  * where no one filled in follower/view numbers) scores low rather than
  * erroring — it'll land in "rest of pool" with a flag, not disappear.
  */
-export function buildShortlist(allVideos: ScrapedVideo[], now: Date = new Date()) {
+export function buildShortlist(
+  allVideos: ScrapedVideo[],
+  shortlistSize: number = DEFAULT_SHORTLIST_SIZE,
+  now: Date = new Date()
+) {
   const pending = allVideos.filter((v) => v.status === "pending_review");
 
   // --- raw metrics per video ---
@@ -147,7 +154,7 @@ export function buildShortlist(allVideos: ScrapedVideo[], now: Date = new Date()
   scored.sort((a, b) => b.score - a.score);
 
   return {
-    shortlist: scored.slice(0, SHORTLIST_SIZE),
-    restOfPool: scored.slice(SHORTLIST_SIZE),
+    shortlist: scored.slice(0, shortlistSize),
+    restOfPool: scored.slice(shortlistSize),
   };
 }

@@ -85,12 +85,16 @@ function CandidateCard({ v }: { v: ScoredVideo }) {
 export default function ReviewQueuePage() {
   const [videos, setVideos] = useState<ScrapedVideo[]>([]);
   const [showRest, setShowRest] = useState(false);
+  const [shortlistSize, setShortlistSize] = useState(20);
 
   useEffect(() => {
     setVideos(loadScrapedVideos());
   }, []);
 
-  const { shortlist, restOfPool } = useMemo(() => buildShortlist(videos), [videos]);
+  const { shortlist, restOfPool } = useMemo(
+    () => buildShortlist(videos, shortlistSize),
+    [videos, shortlistSize]
+  );
 
   const reviewed = videos
     .filter((v) => v.status !== "pending_review")
@@ -114,6 +118,28 @@ export default function ReviewQueuePage() {
           >
             ← Review Home
           </Link>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+            Shortlist size
+          </span>
+          <div className="flex gap-1.5">
+            {[10, 20, 30].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setShortlistSize(n)}
+                className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors ${
+                  shortlistSize === n
+                    ? "border-gold/60 bg-grey-950/90 text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)]"
+                    : "border-grey-700 text-grey-400 hover:border-gold/40"
+                }`}
+              >
+                Top {n}
+              </button>
+            ))}
+          </div>
         </div>
 
         {totalPending === 0 ? (
