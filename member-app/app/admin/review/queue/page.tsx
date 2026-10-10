@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import { loadScrapedVideos, type ScrapedVideo } from "@/lib/scrapedVideos";
+import { buildShortlist, type ScoredVideo } from "@/lib/scoring";
 
 function formatViews(n: number) {
   if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
@@ -18,17 +19,84 @@ const STATUS_LABEL: Record<ScrapedVideo["status"], string> = {
   rejected: "Rejected",
 };
 
+// Shortlist cards are deliberately NOT sorted by score — Stage 2 narrows the
+// pool, it doesn't rank it into a leaderboard. Sorting by account keeps the
+// score from becoming the thing reviewers chase. See lib/scoring.ts.
+function byAccount(a: ScrapedVideo, b: ScrapedVideo) {
+  return a.account.localeCompare(b.account);
+}
+
+function ScoreBadge({ score }: { score: number }) {
+  return (
+    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-grey-500">
+      score {score}
+    </span>
+  );
+}
+
+function FlagBadges({ flags }: { flags: string[] }) {
+  if (flags.length === 0) return null;
+  return (
+    <div className="mt-1 flex flex-wrap gap-1.5">
+      {flags.map((f) => (
+        <span
+          key={f}
+          className="font-mono text-[9px] uppercase tracking-[0.1em] text-gold/70"
+        >
+          ⚑ {f}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function CandidateCard({ v, score }: { v: ScrapedVideo; score?: ScoredVideo }) {
+  return (
+    <Link href={`/admin/review/${v.id}`}>
+      <Card className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold">
+              {v.account}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              · {formatViews(v.views)} views · {v.scrapedAt}
+            </span>
+            {v.source === "manual" && (
+              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gold/70">
+                · manual
+              </span>
+            )}
+            {score && <ScoreBadge score={score.score} />}
+          </div>
+          <p className="mt-1.5 truncate text-sm text-grey-200">
+            {v.caption || "No caption yet"}
+          </p>
+          {score && <FlagBadges flags={score.flags} />}
+        </div>
+        <span className="shrink-0 font-mono text-xs uppercase tracking-[0.15em] text-grey-400">
+          Review →
+        </span>
+      </Card>
+    </Link>
+  );
+}
+
 export default function ReviewQueuePage() {
   const [videos, setVideos] = useState<ScrapedVideo[]>([]);
+  const [showRest, setShowRest] = useState(false);
 
   useEffect(() => {
     setVideos(loadScrapedVideos());
   }, []);
 
-  const pending = videos.filter((v) => v.status === "pending_review");
+  const { shortlist, restOfPool, manualPicks } = useMemo(() => buildShortlist(videos), [videos]);
+
   const reviewed = videos
     .filter((v) => v.status !== "pending_review")
     .sort((a, b) => (a.scrapedAt < b.scrapedAt ? 1 : -1));
+
+  const totalPending = shortlist.length + restOfPool.length + manualPicks.length;
 
   return (
     <div>
@@ -38,7 +106,7 @@ export default function ReviewQueuePage() {
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl">
             Pending{" "}
-            <span className="font-mono text-sm text-grey-500">({pending.length})</span>
+            <span className="font-mono text-sm text-grey-500">({totalPending})</span>
           </h2>
           <Link
             href="/admin/review"
@@ -48,7 +116,7 @@ export default function ReviewQueuePage() {
           </Link>
         </div>
 
-        {pending.length === 0 ? (
+        {totalPending === 0 ? (
           <Card>
             <p className="text-sm text-grey-300">
               Nothing waiting on review. New scrapes land here once the daily n8n → Apify job is
@@ -56,35 +124,53 @@ export default function ReviewQueuePage() {
             </p>
           </Card>
         ) : (
-          <div className="space-y-3">
-            {pending.map((v) => (
-              <Link key={v.id} href={`/admin/review/${v.id}`}>
-                <Card className="flex items-center justify-between gap-4">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold">
-                        {v.account}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
-                        · {formatViews(v.views)} views · {v.scrapedAt}
-                      </span>
-                      {v.source === "manual" && (
-                        <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gold/70">
-                          · manual
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1.5 truncate text-sm text-grey-200">
-                      {v.caption || "No caption yet"}
-                    </p>
+          <>
+            {manualPicks.length > 0 && (
+              <div className="space-y-2">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
+                  Added Manually — skips scoring, straight to review ({manualPicks.length})
+                </h3>
+                <div className="space-y-3">
+                  {manualPicks.map((v) => (
+                    <CandidateCard key={v.id} v={v} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {shortlist.length > 0 && (
+              <div className="space-y-2 pt-2">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
+                  Shortlist — top {shortlist.length} by Stage-2 score ({shortlist.length})
+                </h3>
+                <div className="space-y-3">
+                  {[...shortlist].sort(byAccount).map((v) => (
+                    <CandidateCard key={v.id} v={v} score={v} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {restOfPool.length > 0 && (
+              <div className="space-y-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowRest((s) => !s)}
+                  className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-500 underline"
+                >
+                  {showRest ? "Hide" : "Show"} rest of pool — scored below the shortlist cutoff (
+                  {restOfPool.length})
+                </button>
+                {showRest && (
+                  <div className="space-y-3">
+                    {[...restOfPool].sort(byAccount).map((v) => (
+                      <CandidateCard key={v.id} v={v} score={v} />
+                    ))}
                   </div>
-                  <span className="shrink-0 font-mono text-xs uppercase tracking-[0.15em] text-grey-400">
-                    Review →
-                  </span>
-                </Card>
-              </Link>
-            ))}
-          </div>
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
 
