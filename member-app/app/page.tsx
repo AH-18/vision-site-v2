@@ -29,6 +29,15 @@ export default function HomePage() {
     <div className="px-6">
       <PageHeader title="Welcome Back," gradientWord="Creator" />
 
+      {/* TEMP: staff-only shortcut to the scraping Review GUI. Remove once
+          the Settings/nav gets a real "Staff" entry point. */}
+      <Link
+        href="/admin/review"
+        className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+      >
+        ⚙ Admin · Review GUI
+      </Link>
+
       {/* 1. Track progress — same source as the Rewards page */}
       <Card className="mb-6">
         <div className="flex items-center justify-between">
