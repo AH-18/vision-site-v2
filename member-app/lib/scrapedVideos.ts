@@ -149,20 +149,36 @@ export function updateScrapedVideoStatus(
 }
 
 /**
- * Adds a video a team member picked by hand (not from the Apify pull) and
- * drops it into the same pending-review queue, so it goes through the exact
- * same write-up + checklist + Accept/Reject flow as a scraped one.
- *
- * No performance numbers (views/followers/likes) because a human already
- * curated it — see lib/scoring.ts for why manual picks skip Stage 2 scoring.
+ * Adds a video a team member found and submitted by hand (not from the
+ * Apify pull) and drops it into the same pending-review queue, so it goes
+ * through the exact same scoring + write-up + checklist + Accept/Reject
+ * flow as a scraped one — "manual" only labels where it came from, it
+ * does not skip Stage-2 scoring (see lib/scoring.ts). The performance
+ * fields are optional because a reviewer may not always have them handy,
+ * but leaving them blank means the video scores as lowest-confidence.
  */
-export function addManualScrapedVideo(input: { account: string; videoUrl: string }): ScrapedVideo {
+export function addManualScrapedVideo(input: {
+  account: string;
+  videoUrl: string;
+  caption?: string;
+  audio?: string;
+  views?: number;
+  accountFollowers?: number;
+  likes?: number;
+  comments?: number;
+  postedAt?: string;
+}): ScrapedVideo {
   const video: ScrapedVideo = {
     id: `manual-${Date.now()}`,
     account: input.account,
     videoUrl: input.videoUrl,
-    views: 0,
-    caption: "",
+    views: input.views ?? 0,
+    caption: input.caption ?? "",
+    audio: input.audio,
+    postedAt: input.postedAt,
+    accountFollowers: input.accountFollowers,
+    likes: input.likes,
+    comments: input.comments,
     scrapedAt: new Date().toISOString().slice(0, 10),
     status: "pending_review",
     source: "manual",

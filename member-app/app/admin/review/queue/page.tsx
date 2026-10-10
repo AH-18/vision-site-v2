@@ -50,7 +50,7 @@ function FlagBadges({ flags }: { flags: string[] }) {
   );
 }
 
-function CandidateCard({ v, score }: { v: ScrapedVideo; score?: ScoredVideo }) {
+function CandidateCard({ v }: { v: ScoredVideo }) {
   return (
     <Link href={`/admin/review/${v.id}`}>
       <Card className="flex items-center justify-between gap-4">
@@ -67,12 +67,12 @@ function CandidateCard({ v, score }: { v: ScrapedVideo; score?: ScoredVideo }) {
                 · manual
               </span>
             )}
-            {score && <ScoreBadge score={score.score} />}
+            <ScoreBadge score={v.score} />
           </div>
           <p className="mt-1.5 truncate text-sm text-grey-200">
             {v.caption || "No caption yet"}
           </p>
-          {score && <FlagBadges flags={score.flags} />}
+          <FlagBadges flags={v.flags} />
         </div>
         <span className="shrink-0 font-mono text-xs uppercase tracking-[0.15em] text-grey-400">
           Review →
@@ -90,17 +90,17 @@ export default function ReviewQueuePage() {
     setVideos(loadScrapedVideos());
   }, []);
 
-  const { shortlist, restOfPool, manualPicks } = useMemo(() => buildShortlist(videos), [videos]);
+  const { shortlist, restOfPool } = useMemo(() => buildShortlist(videos), [videos]);
 
   const reviewed = videos
     .filter((v) => v.status !== "pending_review")
     .sort((a, b) => (a.scrapedAt < b.scrapedAt ? 1 : -1));
 
-  const totalPending = shortlist.length + restOfPool.length + manualPicks.length;
+  const totalPending = shortlist.length + restOfPool.length;
 
   return (
     <div>
-      <PageHeader title="Scraped" gradientWord="Queue" subtitle="Pulled in by the Apify job" />
+      <PageHeader title="Scraped" gradientWord="Queue" subtitle="Scraped + manually added, scored the same way" />
 
       <div className="space-y-3 px-6 pb-4">
         <div className="flex items-center justify-between">
@@ -125,27 +125,14 @@ export default function ReviewQueuePage() {
           </Card>
         ) : (
           <>
-            {manualPicks.length > 0 && (
-              <div className="space-y-2">
-                <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
-                  Added Manually — skips scoring, straight to review ({manualPicks.length})
-                </h3>
-                <div className="space-y-3">
-                  {manualPicks.map((v) => (
-                    <CandidateCard key={v.id} v={v} />
-                  ))}
-                </div>
-              </div>
-            )}
-
             {shortlist.length > 0 && (
-              <div className="space-y-2 pt-2">
+              <div className="space-y-2">
                 <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
                   Shortlist — top {shortlist.length} by Stage-2 score ({shortlist.length})
                 </h3>
                 <div className="space-y-3">
                   {[...shortlist].sort(byAccount).map((v) => (
-                    <CandidateCard key={v.id} v={v} score={v} />
+                    <CandidateCard key={v.id} v={v} />
                   ))}
                 </div>
               </div>
@@ -164,7 +151,7 @@ export default function ReviewQueuePage() {
                 {showRest && (
                   <div className="space-y-3">
                     {[...restOfPool].sort(byAccount).map((v) => (
-                      <CandidateCard key={v.id} v={v} score={v} />
+                      <CandidateCard key={v.id} v={v} />
                     ))}
                   </div>
                 )}

@@ -1,5 +1,6 @@
 // Stage-2 filtering for the content-ops pipeline (see
-// claude/content-ops-workflow.md). Turns a weekly pool of scraped candidates
+// claude/content-ops-workflow.md). Turns a weekly pool of candidates —
+// from Apify scraping AND from staff manually adding posts they found —
 // into a ranked shortlist of ~15-20, which a human then picks the final 7
 // "winners" from in the Review GUI (Stage 3 — never automated).
 //
@@ -15,9 +16,11 @@
 //   +10  Trend bonus      — same audio shows up on 2+ different accounts
 //                           this week (a real trend, not one account's fluke)
 //
-// Manual picks are skipped entirely — a human already curated those, so
-// scoring them against viral metrics doesn't mean anything. They go
-// straight to review alongside the shortlist.
+// Both sources are scored the same way — "manual" only means a staff
+// member found and submitted the candidate instead of Apify, not that it
+// skips evaluation. The manual-add form (app/admin/review/new) collects
+// the same performance numbers (views, followers, likes, comments, posted
+// date) so the formula has something to work with either way.
 //
 // The score only builds the shortlist. It is never shown as a ranked
 // leaderboard in the UI and never auto-picks the final 7 — that stays a
@@ -81,17 +84,16 @@ function percentileRank(value: number, values: number[]): number {
 }
 
 /**
- * Scores and ranks the pool of pending scraped videos into a shortlist.
- * Manual picks are returned separately, unscored — they skip straight to
- * review since a human already chose them.
+ * Scores and ranks the pool of pending candidates (scraped + manual alike)
+ * into a shortlist. A video missing performance data (e.g. a manual add
+ * where no one filled in follower/view numbers) scores low rather than
+ * erroring — it'll land in "rest of pool" with a flag, not disappear.
  */
 export function buildShortlist(allVideos: ScrapedVideo[], now: Date = new Date()) {
   const pending = allVideos.filter((v) => v.status === "pending_review");
-  const scraped = pending.filter((v) => v.source === "scraped");
-  const manual = pending.filter((v) => v.source === "manual");
 
   // --- raw metrics per video ---
-  const withMetrics = scraped.map((v) => {
+  const withMetrics = pending.map((v) => {
     const followers = v.accountFollowers ?? 0;
     const ratio = followers > 0 ? v.views / followers : 0;
     const velocity = v.views / daysSince(v.postedAt ?? v.scrapedAt, now);
@@ -137,6 +139,7 @@ export function buildShortlist(allVideos: ScrapedVideo[], now: Date = new Date()
 
     const flags = flagForReplicability(m.v.caption);
     if (trendBonus > 0) flags.push("Trending — same audio on multiple accounts this week");
+    if (m.followers === 0) flags.push("No performance data entered — scored as lowest-confidence");
 
     return { ...m.v, score: Math.round(score), flags };
   });
@@ -146,6 +149,5 @@ export function buildShortlist(allVideos: ScrapedVideo[], now: Date = new Date()
   return {
     shortlist: scored.slice(0, SHORTLIST_SIZE),
     restOfPool: scored.slice(SHORTLIST_SIZE),
-    manualPicks: manual, // no score — straight to review
   };
 }
