@@ -34,6 +34,31 @@ export interface BrandQuestion {
   label: string;
   prompt: string;
   placeholder: string;
+  // Optional fill-in-the-blank sentence. Each entry is the static text that
+  // comes before one blank, e.g. ["I am", "and I help", "do"] renders
+  // "I am [ ] and I help [ ] do [ ]". The answer is still saved as ONE plain
+  // string (see joinFillIn / splitFillIn) so sequence suggestions keep working.
+  fillIn?: string[];
+  // Optional: a different hint for each blank (same order as fillIn).
+  fillInPlaceholders?: string[];
+  // Optional: put each label above its field instead of beside it (use when
+  // the labels are long).
+  fillInStacked?: boolean;
+}
+
+export function joinFillIn(lead: string[], values: string[]): string {
+  if (values.every((v) => !v.trim())) return "";
+  return lead.map((t, i) => `${t} ${values[i] ?? ""}`).join(" ");
+}
+
+export function splitFillIn(lead: string[], answer: string): string[] {
+  const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(
+    "^" + lead.map((t) => `${esc(t)} (.*?)`).join(" ") + "$",
+    "s",
+  );
+  const m = answer.match(re);
+  return lead.map((_, i) => (m ? m[i + 1] ?? "" : ""));
 }
 
 export const BRAND_QUESTIONS: BrandQuestion[] = [
@@ -41,13 +66,15 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     id: "brandNiche",
     label: "Brand & Niche",
     prompt: "What is your brand name and what do you do — one sentence?",
-    placeholder: "e.g. Vision — I help coaches turn Instagram into client pipeline.",
+    placeholder: "[ write here ]",
+    fillIn: ["I am", "and I help", "do"],
   },
   {
     id: "differentiator",
     label: "What Makes You Different",
     prompt: "What makes you different from every competitor in your space?",
-    placeholder: "e.g. I've actually run the strategy myself, not just taught it.",
+    placeholder: "[ write here ]",
+    fillIn: ["Everyone else", "but I"],
   },
   {
     id: "idealFollower",
@@ -59,7 +86,7 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     id: "painPoint",
     label: "Their Biggest Pain Point",
     prompt: "What is their single biggest pain point that you could help them with?",
-    placeholder: "e.g. They post constantly but it never turns into clients.",
+    placeholder: "e.g. They want to feel attractive again, but they've lost all confidence in their body.",
   },
   {
     id: "coreOffer",
@@ -71,13 +98,13 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     id: "result",
     label: "Result / Transformation",
     prompt: "What specific result or transformation does it deliver to the client?",
-    placeholder: "e.g. 3-5 qualified leads a week within 90 days.",
+    placeholder: "e.g. Lose 10 kg in 3 months and feel confident again.",
   },
   {
     id: "proof",
     label: "Proof",
     prompt: "Do you have testimonials or case studies?",
-    placeholder: '"Booked 4 calls in my first week" — Sarah K.',
+    placeholder: 'Sarah K. — "I lost 9 kg in 3 months and finally love getting dressed."',
   },
   {
     id: "originStory",
@@ -102,7 +129,13 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     id: "brandVoice",
     label: "Brand Voice",
     prompt: "What's your personal brand voice — words to use, words to avoid?",
-    placeholder: "e.g. Use: direct, no-fluff, punchy. Avoid: corporate jargon, \"game-changer\".",
+    placeholder: "[ write here ]",
+    fillIn: ["Things to say:", "Things to avoid:"],
+    fillInPlaceholders: [
+      "e.g. direct, no-fluff, punchy",
+      "e.g. corporate jargon, \"game-changer\"",
+    ],
+    fillInStacked: true,
   },
 ];
 

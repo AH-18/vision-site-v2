@@ -1,15 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import {
   BRAND_QUESTIONS,
+  joinFillIn,
+  splitFillIn,
   type BrandProfileAnswers,
   type BrandQuestionId,
   loadBrandProfile,
   saveBrandProfile,
 } from "@/lib/brandProfile";
+
+// Max characters per fill-in blank. Easy to change in one place.
+const FILL_IN_MAX_LENGTH = 130;
+
+// Single-answer field that wraps onto new lines and grows downward as the
+// person types, instead of scrolling sideways. Enter is blocked and pasted
+// line breaks are flattened, so the saved answer stays one sentence.
+function FillInField({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
+
+  return (
+    <textarea
+      ref={ref}
+      rows={1}
+      value={value}
+      maxLength={FILL_IN_MAX_LENGTH}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, " "))}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.preventDefault();
+      }}
+      className="min-w-0 flex-1 resize-none overflow-hidden border-b border-grey-700 bg-transparent px-1 pb-1 text-sm leading-5 text-grey-100 placeholder:text-grey-300 focus:border-gold/50 focus:outline-none"
+    />
+  );
+}
 
 export default function ProfilePage() {
   const [brand, setBrand] = useState<BrandProfileAnswers>({});
@@ -121,13 +163,46 @@ export default function ProfilePage() {
                   </div>
                 )}
 
-                {showBox && (
+                {showBox && q.fillIn && (
+                  <div className="mt-3 space-y-3 text-sm text-grey-100">
+                    {q.fillIn.map((lead, i) => {
+                      const values = splitFillIn(q.fillIn!, brand[q.id] ?? "");
+                      return (
+                        <label
+                          key={lead}
+                          className={
+                            q.fillInStacked
+                              ? "flex flex-col gap-1"
+                              : "flex items-start gap-3"
+                          }
+                        >
+                          <span
+                            className={`leading-5 ${q.fillInStacked ? "" : "w-24 shrink-0"}`}
+                          >
+                            {lead}
+                          </span>
+                          <FillInField
+                            value={values[i]}
+                            onChange={(v) => {
+                              const next = [...values];
+                              next[i] = v;
+                              handleAnswerChange(q.id, joinFillIn(q.fillIn!, next));
+                            }}
+                            placeholder={q.fillInPlaceholders?.[i] ?? q.placeholder}
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {showBox && !q.fillIn && (
                   <textarea
                     value={brand[q.id] ?? ""}
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     placeholder={q.placeholder}
                     rows={3}
-                    className="mt-3 w-full resize-none border border-grey-700 bg-black/40 p-3 text-sm text-grey-100 placeholder:text-grey-600 focus:border-gold/50 focus:outline-none"
+                    className="mt-3 w-full resize-none border border-grey-700 bg-black/40 p-3 text-sm text-grey-100 placeholder:text-grey-300 focus:border-gold/50 focus:outline-none"
                   />
                 )}
               </Card>
