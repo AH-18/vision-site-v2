@@ -4,6 +4,8 @@ import PageHeader from "@/components/PageHeader";
 import ProgressBar from "@/components/ProgressBar";
 import { getLevelProgress } from "@/lib/levels";
 import { SEQUENCES } from "@/lib/sequences";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
 // Placeholder data — swap for real records once the DB is wired up.
 const VIRAL_VIDEOS = [
@@ -22,8 +24,21 @@ const USERS_TO_WATCH = [
 const SUGGESTED_SEQUENCE = SEQUENCES[0];
 const OTHER_SEQUENCES = SEQUENCES.filter((s) => s.id !== SUGGESTED_SEQUENCE.id);
 
-export default function HomePage() {
-  const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress();
+export default async function HomePage() {
+  // Get the current user's session
+  const session = await auth();
+  
+  // Fetch user's actual postsMade from database
+  let userPostsMade = 0;
+  if (session?.user?.id) {
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { postsMade: true },
+    });
+    userPostsMade = user?.postsMade || 0;
+  }
+
+  const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress(userPostsMade);
 
   return (
     <div className="px-6">
@@ -39,26 +54,28 @@ export default function HomePage() {
       </Link>
 
       {/* 1. Track progress — same source as the Rewards page */}
-      <Card className="mb-6">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl">Your Progress</h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
-            {currentLevel ? `Level ${currentLevel.level}` : "Not Started"}
-          </span>
-        </div>
-        <div className="mt-3">
-          <ProgressBar percent={percent} />
-        </div>
-        <p className="mt-2 text-sm text-grey-300">
-          {currentLevel ? currentLevel.title : "Post To Begin"}
-          {nextLevel && (
-            <span className="text-grey-500">
-              {" "}
-              · {nextLevel.postsRequired - postsMade} posts to &quot;{nextLevel.title}&quot;
+      <Link href="/rewards" className="mb-6 block">
+        <Card className="cursor-pointer transition-transform hover:scale-105">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-2xl">Your Progress</h2>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
+              {currentLevel ? `Level ${currentLevel.level}` : "Not Started"}
             </span>
-          )}
-        </p>
-      </Card>
+          </div>
+          <div className="mt-3">
+            <ProgressBar percent={percent} />
+          </div>
+          <p className="mt-2 text-sm text-grey-300">
+            {currentLevel ? currentLevel.title : "Post To Begin"}
+            {nextLevel && (
+              <span className="text-grey-500">
+                {" "}
+                · {nextLevel.postsRequired - postsMade} posts to &quot;{nextLevel.title}&quot;
+              </span>
+            )}
+          </p>
+        </Card>
+      </Link>
 
       {/* 2. This week's highlights */}
       <section className="mb-6">

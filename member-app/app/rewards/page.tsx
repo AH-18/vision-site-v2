@@ -3,9 +3,24 @@ import Card from "@/components/Card";
 import ProgressBar from "@/components/ProgressBar";
 import Link from "next/link";
 import { LEVELS, getLevelProgress } from "@/lib/levels";
+import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
-export default function RewardsPage() {
-  const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress();
+export default async function RewardsPage() {
+  // Get the current user's session
+  const session = await auth();
+  
+  // Fetch user's actual postsMade from database
+  let userPostsMade = 0;
+  if (session?.user?.id) {
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { postsMade: true },
+    });
+    userPostsMade = user?.postsMade || 0;
+  }
+
+  const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress(userPostsMade);
 
   return (
     <div>
@@ -57,6 +72,16 @@ export default function RewardsPage() {
             Submit Your Post
           </Link>
         </Card>
+
+        {/* My Submissions Section */}
+        <div className="mb-6 flex gap-3">
+          <Link
+            href="/submissions"
+            className="flex-1 rounded-full border-2 border-gold bg-transparent py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)] active:scale-95 active:bg-gold/20"
+          >
+            📋 My Submissions
+          </Link>
+        </div>
 
         <h2 className="mb-3 font-display text-xl">Levels</h2>
         <div className="space-y-3">

@@ -16,6 +16,8 @@ export default function TopBar() {
         />
       </Link>
 
+      <UserMenu />
+
       <div className="flex items-center gap-4">
         <Link
           href="/settings"
@@ -37,7 +39,6 @@ export default function TopBar() {
             <circle cx="12" cy="7" r="4" />
           </svg>
         </Link>
-        <UserMenu />
       </div>
     </header>
   );

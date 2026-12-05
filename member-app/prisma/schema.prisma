@@ -125,8 +125,12 @@ model UserPost {
   postedAt        DateTime
   platform        String   // instagram, tiktok, etc.
   externalPostId  String?  // for linking back to social
+  status          String   @default("pending") // pending, approved, rejected
+  rejectionReason String?
   createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   @@index([userId])
   @@index([postedAt])
+  @@index([status])
 }

@@ -13,10 +13,10 @@ export default function UserMenu() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-3 rounded-full border border-gold/50 bg-grey-900 px-4 py-2 hover:bg-grey-800 transition-colors"
+        className="flex items-center gap-2 rounded-full border border-gold/50 bg-grey-900 px-3 py-1.5 hover:bg-grey-800 transition-colors"
       >
-        <div className="h-8 w-8 rounded-full bg-gold/20" />
-        <span className="text-sm font-medium text-grey-100">
+        <div className="h-6 w-6 rounded-full bg-gold/20" />
+        <span className="text-xs font-medium text-grey-100">
           {session.user.name || session.user.email?.split("@")[0]}
         </span>
       </button>
