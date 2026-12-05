@@ -118,7 +118,7 @@ export default function ProfilePage() {
           <h2 className="font-display text-xl">
             My <span className="insta-gradient-text">Identity</span>
           </h2>
-          <p className="mt-1 text-xs text-grey-500">
+          <p className="mt-1 text-xs text-grey-300">
             This fills in the suggestions you&apos;ll see inside each Sequence — only the
             part that matters for that sequence.
           </p>

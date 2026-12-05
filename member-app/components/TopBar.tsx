@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import UserMenu from "./UserMenu";
 
 export default function TopBar() {
   return (
@@ -36,6 +37,7 @@ export default function TopBar() {
             <circle cx="12" cy="7" r="4" />
           </svg>
         </Link>
+        <UserMenu />
       </div>
     </header>
   );

@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Connection URL is provided at runtime via PrismaClient constructor
+// See lib/prisma.ts
+
+// User model for authentication and profile
+model User {
+  id            String     @id @default(cuid())
+  username      String     @unique
+  email         String     @unique
+  passwordHash  String?
+  handle        String?    // @creator_handle
+  avatarUrl     String?
+  level         Int        @default(1)
+  postsMade     Int        @default(0)
+  isStaff       Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  brandProfile BrandProfile?
+  posts        UserPost[]
+}
+
+// Brand profile from the questionnaire
+model BrandProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  brandNiche       String?
+  differentiator   String?
+  idealFollower    String?
+  painPoint        String?
+  coreOffer        String?
+  result           String?
+  proof            String?
+  originStory      String?
+  beforeAfter      String?
+  audienceLanguage String?
+  brandVoice       String?
+  
+  updatedAt        DateTime @updatedAt
+}
+
+// Content sequences (goal-based paths)
+model Sequence {
+  id          String   @id // first-8-posts, top-of-funnel, etc.
+  title       String
+  goal        String?
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+// Weekly video templates (from the library)
+model Template {
+  id                String   @id
+  trendNumber       Int
+  title             String
+  date              DateTime
+  format            String   // B-Roll, Talking, Carousel, etc.
+  pillar            String   // Educational, Nurturing, etc.
+  description       String?
+  compositionGuide  String?
+  textOnScreen      String?
+  suggestedAudio    String[] // Array of audio links
+  nicheExamples     String[] // Array of example URLs
+  captionVariants   String[] // Array of caption options
+  isTrending        Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([isTrending])
+}
+
+// Scraped videos from Apify or manually added
+model ScrapedVideo {
+  id                String   @id
+  account           String   // @handle
+  videoUrl          String
+  views             Int?
+  likes             Int?
+  comments          Int?
+  accountFollowers  Int?
+  caption           String?
+  audio             String?
+  postedAt          DateTime?
+  scrapedAt         DateTime
+  status            String   // pending_review, rejected, pushed
+  source            String   // scraped, manual
+  pushedTemplateId  String?
+  score             Decimal? @db.Decimal(5, 2)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([account])
+}
+
+// Reward levels
+model Level {
+  id            Int     @id
+  level         Int     @unique
+  postsRequired Int
+  title         String
+  reward        String?
+  createdAt     DateTime @default(now())
+}
+
+// User activity tracking (posts for level progression)
+model UserPost {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postedAt        DateTime
+  platform        String   // instagram, tiktok, etc.
+  externalPostId  String?  // for linking back to social
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+  @@index([postedAt])
+}

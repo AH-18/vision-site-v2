@@ -3,6 +3,7 @@ import { Bebas_Neue, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
 import BottomNav from "@/components/BottomNav";
+import { AuthProvider } from "./providers";
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -34,9 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${bebas.variable} ${inter.variable} ${spaceMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-black text-white">
-        <TopBar />
-        <main className="flex-1 pb-20 pt-20">{children}</main>
-        <BottomNav />
+        <AuthProvider>
+          <TopBar />
+          <main className="flex-1 pb-20 pt-20">{children}</main>
+          <BottomNav />
+        </AuthProvider>
       </body>
     </html>
   );
