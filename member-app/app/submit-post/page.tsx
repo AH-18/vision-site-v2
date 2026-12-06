@@ -1,15 +1,51 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Card from "@/components/Card";
 import { SEQUENCES } from "@/lib/sequences";
 import { getLevelProgress } from "@/lib/levels";
 
 export default function SubmitPostPage() {
+  const router = useRouter();
   const { currentLevel, nextLevel } = getLevelProgress();
   const [link, setLink] = useState("");
   const [template, setTemplate] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async () => {
+    setError("");
+
+    if (!link.trim()) {
+      setError("Please paste your post link.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch("/api/posts/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ link, templateId: template }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Failed to submit post. Please try again.");
+        return;
+      }
+
+      router.push("/submissions");
+    } catch (err) {
+      setError("Failed to submit post. Please try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="px-6">
@@ -76,8 +112,16 @@ export default function SubmitPostPage() {
         </p>
       </Card>
 
-      <button className="mx-auto mb-6 block w-full max-w-sm rounded-full border-2 border-gold bg-transparent py-3 text-center font-mono text-sm uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)] active:scale-95 active:bg-gold/20">
-        Submit Post
+      {error && (
+        <p className="mb-4 text-center text-sm text-red-400">{error}</p>
+      )}
+
+      <button
+        onClick={handleSubmit}
+        disabled={loading}
+        className="mx-auto mb-6 block w-full max-w-sm rounded-full border-2 border-gold bg-transparent py-3 text-center font-mono text-sm uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)] active:scale-95 active:bg-gold/20 disabled:opacity-50"
+      >
+        {loading ? "Submitting..." : "Submit Post"}
       </button>
     </div>
   );

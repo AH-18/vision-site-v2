@@ -32,15 +32,20 @@ export default async function HomePage() {
   let userPostsMade = 0;
   let isSuperAdmin = false;
   let isStaff = false;
+  let adminRoles: string[] = [];
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { postsMade: true, isSuperAdmin: true, isStaff: true },
+      select: { postsMade: true, isSuperAdmin: true, isStaff: true, adminRoles: true },
     });
     userPostsMade = user?.postsMade || 0;
     isSuperAdmin = user?.isSuperAdmin || false;
     isStaff = user?.isStaff || false;
+    adminRoles = user?.adminRoles || [];
   }
+
+  const canReviewSubmissions = isSuperAdmin || adminRoles.includes("SUBMISSIONS");
+  const canReviewVideos = isSuperAdmin || adminRoles.includes("VIDEOS");
 
   const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress(userPostsMade);
 
@@ -48,14 +53,24 @@ export default async function HomePage() {
     <div className="px-6">
       <PageHeader title="Welcome Back," gradientWord="Creator" />
 
-      {/* TEMP: staff-only shortcut to the scraping Review GUI. Remove once
+      {/* TEMP: role-gated shortcut to the scraping Review GUI. Remove once
           the Settings/nav gets a real "Staff" entry point. */}
-      {isStaff && (
+      {canReviewVideos && (
         <Link
           href="/admin/review"
           className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
         >
           ⚙ Admin · Review GUI
+        </Link>
+      )}
+
+      {/* TEMP: role-gated shortcut to the Submissions review panel. */}
+      {canReviewSubmissions && (
+        <Link
+          href="/admin/submissions"
+          className="mb-3 ml-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+        >
+          📋 Review Submissions
         </Link>
       )}
 
