@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
+import { getLevelProgress } from "@/lib/levels";
 import {
   BRAND_QUESTIONS,
   joinFillIn,
@@ -55,6 +56,7 @@ function FillInField({
 
 export default function ProfilePage() {
   const [brand, setBrand] = useState<BrandProfileAnswers>({});
+  const [userInfo, setUserInfo] = useState<{ username: string; email: string; postsMade: number } | null>(null);
   // Per-question "do you know this yet?" toggle — only shown for questions
   // flagged allowUnknown. undefined = not chosen yet, true = Yes (show box),
   // false = Not Sure Yet (box hidden, answer stays blank).
@@ -70,6 +72,18 @@ export default function ProfilePage() {
     });
     setKnows(initialKnows);
   }, []);
+
+  // Fetch the signed-in user's real profile data (username, email, posts made).
+  useEffect(() => {
+    fetch("/api/profile/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) setUserInfo(data);
+      })
+      .catch((err) => console.error("Error loading profile:", err));
+  }, []);
+
+  const { currentLevel } = getLevelProgress(userInfo?.postsMade ?? 0);
 
   function handleAnswerChange(id: BrandQuestionId, value: string) {
     setBrand((prev) => ({ ...prev, [id]: value }));
@@ -95,20 +109,25 @@ export default function ProfilePage() {
         <Card className="flex items-center gap-4">
           <div className="h-16 w-16 shrink-0 rounded-full border-2 border-gold/50 bg-grey-800" />
           <div>
-            <h2 className="font-display text-2xl">Creator Name</h2>
+            <h2 className="font-display text-2xl">{userInfo?.username ?? "—"}</h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
-              Level 2 · Rising Creator
+              {currentLevel ? `Level ${currentLevel.level} · ${currentLevel.title}` : "Not Started"}
             </span>
           </div>
         </Card>
 
         <div className="mt-6 space-y-3">
-          {["Name", "Instagram Username", "Email", "About You"].map((field) => (
-            <Card key={field} className="py-4">
+          {[
+            { label: "Name", value: userInfo?.username },
+            { label: "Instagram Username", value: undefined },
+            { label: "Email", value: userInfo?.email },
+            { label: "About You", value: undefined },
+          ].map((field) => (
+            <Card key={field.label} className="py-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
-                {field}
+                {field.label}
               </span>
-              <p className="mt-1 text-sm text-grey-200">—</p>
+              <p className="mt-1 text-sm text-grey-200">{field.value || "—"}</p>
             </Card>
           ))}
         </div>
