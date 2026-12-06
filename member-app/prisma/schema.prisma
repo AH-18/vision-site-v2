@@ -9,6 +9,14 @@ datasource db {
   provider = "postgresql"
 }
 
+// Enum for admin roles
+enum AdminRole {
+  SUBMISSIONS
+  VIDEOS
+
+  @@map("admin_role")
+}
+
 // Connection URL is provided at runtime via PrismaClient constructor
 // See lib/prisma.ts
 
@@ -23,6 +31,8 @@ model User {
   level         Int        @default(1)
   postsMade     Int        @default(0)
   isStaff       Boolean    @default(false)
+  isSuperAdmin  Boolean    @default(false) // Can create other admins
+  adminRoles    AdminRole[]               // Roles: SUBMISSIONS or VIDEOS (can have both)
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 

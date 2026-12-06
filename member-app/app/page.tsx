@@ -30,12 +30,16 @@ export default async function HomePage() {
   
   // Fetch user's actual postsMade from database
   let userPostsMade = 0;
+  let isSuperAdmin = false;
+  let isStaff = false;
   if (session?.user?.id) {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { postsMade: true },
+      select: { postsMade: true, isSuperAdmin: true, isStaff: true },
     });
     userPostsMade = user?.postsMade || 0;
+    isSuperAdmin = user?.isSuperAdmin || false;
+    isStaff = user?.isStaff || false;
   }
 
   const { postsMade, currentLevel, nextLevel, percent } = getLevelProgress(userPostsMade);
@@ -46,12 +50,24 @@ export default async function HomePage() {
 
       {/* TEMP: staff-only shortcut to the scraping Review GUI. Remove once
           the Settings/nav gets a real "Staff" entry point. */}
-      <Link
-        href="/admin/review"
-        className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
-      >
-        ⚙ Admin · Review GUI
-      </Link>
+      {isStaff && (
+        <Link
+          href="/admin/review"
+          className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+        >
+          ⚙ Admin · Review GUI
+        </Link>
+      )}
+
+      {/* TEMP: super-admin-only shortcut to the Super Admin panel. */}
+      {isSuperAdmin && (
+        <Link
+          href="/admin/super"
+          className="mb-6 ml-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+        >
+          👑 Super Admin
+        </Link>
+      )}
 
       {/* 1. Track progress — same source as the Rewards page */}
       <Link href="/rewards" className="mb-6 block">
