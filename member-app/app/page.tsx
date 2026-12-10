@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import ProgressBar from "@/components/ProgressBar";
 import { getLevelProgress } from "@/lib/levels";
 import { SEQUENCES } from "@/lib/sequences";
+import { COURSES } from "@/lib/courses";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -22,7 +23,6 @@ const USERS_TO_WATCH = [
 
 // Placeholder pick — real logic (level/quiz-based) comes later.
 const SUGGESTED_SEQUENCE = SEQUENCES[0];
-const OTHER_SEQUENCES = SEQUENCES.filter((s) => s.id !== SUGGESTED_SEQUENCE.id);
 
 export default async function HomePage() {
   // Get the current user's session
@@ -118,9 +118,17 @@ export default async function HomePage() {
 
       {/* 3. Suggested sequence, based on level choice */}
       <section className="mb-6">
-        <h2 className="mb-3 font-display text-2xl">
-          Suggested <span className="insta-gradient-text">Sequence</span>
-        </h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-2xl">
+            Suggested <span className="insta-gradient-text">Sequence</span>
+          </h2>
+          <Link
+            href="/sequences"
+            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
+          >
+            View All
+          </Link>
+        </div>
         <Link href={`/sequences/${SUGGESTED_SEQUENCE.id}`}>
           <Card>
             <div className="flex items-center justify-between">
@@ -134,31 +142,7 @@ export default async function HomePage() {
         </Link>
       </section>
 
-      {/* 4. Other sequences */}
-      <section className="mb-6">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-2xl">Other Sequences</h2>
-          <Link
-            href="/sequences"
-            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
-          >
-            View All
-          </Link>
-        </div>
-        <div className="flex gap-3 overflow-x-auto pb-1">
-          {OTHER_SEQUENCES.map((s) => (
-            <Link key={s.id} href={`/sequences/${s.id}`}>
-              <Card className="flex aspect-square w-40 shrink-0 items-center justify-center text-center">
-                <span className="font-display text-xl leading-tight text-grey-100">
-                  {s.title}
-                </span>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. This week's viral videos */}
+      {/* 4. This week's viral videos */}
       <section className="mb-6">
         <h2 className="mb-3 font-display text-2xl">This Week&apos;s Viral Videos</h2>
         <div className="flex gap-3 overflow-x-auto pb-1">
@@ -173,7 +157,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Users to watch */}
+      {/* 5. Users to watch */}
       <section className="mb-6">
         <h2 className="mb-3 font-display text-2xl">Users To Watch</h2>
         <div className="space-y-3">
@@ -189,6 +173,45 @@ export default async function HomePage() {
             </Card>
           ))}
         </div>
+      </section>
+
+      {/* 6. Courses */}
+      <section className="mb-6">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-2xl">Courses</h2>
+          <Link
+            href="/courses"
+            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
+          >
+            View All
+          </Link>
+        </div>
+        <div className="space-y-3">
+          {COURSES.slice(0, 2).map((c) => (
+            <Link key={c.id} href={`/courses`}>
+              <Card className="flex items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/5">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#coursesGrad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="font-display text-lg">{c.title}</h3>
+                  <p className="text-sm text-grey-300">{c.desc}</p>
+                </div>
+              </Card>
+            </Link>
+          ))}
+        </div>
+        <svg width="0" height="0" className="absolute">
+          <defs>
+            <linearGradient id="coursesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#833AB4" />
+              <stop offset="50%" stopColor="#E1306C" />
+              <stop offset="100%" stopColor="#FCAF45" />
+            </linearGradient>
+          </defs>
+        </svg>
       </section>
     </div>
   );

@@ -13,8 +13,7 @@ export type SequenceId =
   | "top-of-funnel"
   | "middle-of-funnel"
   | "bottom-of-funnel"
-  | "trial-reels"
-  | "introduce-yourself";
+  | "trial-reels";
 
 export type BrandQuestionId =
   | "brandNiche"
@@ -170,13 +169,6 @@ export const SEQUENCE_QUESTION_MAP: Record<SequenceId, BrandQuestionId[]> = {
   ],
   "bottom-of-funnel": ["brandNiche", "coreOffer", "result", "proof", "brandVoice"],
   "trial-reels": ["brandNiche", "idealFollower", "painPoint", "audienceLanguage", "brandVoice"],
-  "introduce-yourself": [
-    "brandNiche",
-    "differentiator",
-    "originStory",
-    "beforeAfter",
-    "brandVoice",
-  ],
 };
 
 export type BrandProfileAnswers = Partial<Record<BrandQuestionId, string>>;

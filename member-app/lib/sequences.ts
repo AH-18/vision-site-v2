@@ -14,7 +14,7 @@ export interface Sequence {
 export const SEQUENCES: Sequence[] = [
   {
     id: "first-8-posts",
-    title: "Your First 8 Posts",
+    title: "Your First 9 Videos",
     goal: "Get started",
     description: "A curated starter set to post your first week without overthinking it.",
   },
@@ -42,12 +42,6 @@ export const SEQUENCES: Sequence[] = [
     title: "Trial Reels",
     goal: "Attract your ideal follower",
     description: "Low-lift reels to test what resonates with your ideal audience.",
-  },
-  {
-    id: "introduce-yourself",
-    title: "Introduce Yourself",
-    goal: "Put a face to the brand",
-    description: "A couple of posts to introduce who you are and why you do this.",
   },
 ];
 
