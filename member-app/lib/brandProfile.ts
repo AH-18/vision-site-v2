@@ -70,11 +70,17 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     fillIn: ["I am", "and I help", "do"],
   },
   {
-    id: "differentiator",
-    label: "What Makes You Different",
-    prompt: "What makes you different from every competitor in your space?",
-    placeholder: "[ write here ]",
-    fillIn: ["Everyone else", "but I"],
+    id: "originStory",
+    label: "Origin Story",
+    prompt: "What's your origin story — how did you get into this?",
+    placeholder: "e.g. I burned out in corporate and found freedom building my own audience.",
+  },
+  {
+    id: "beforeAfter",
+    label: "Before & After",
+    prompt: "What's the moment that changed everything — your \"before vs after\"?",
+    placeholder:
+      "e.g. Before: posting randomly with no plan. After: fully booked from Instagram alone.",
   },
   {
     id: "idealFollower",
@@ -87,6 +93,19 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     label: "Their Biggest Pain Point",
     prompt: "What is their single biggest pain point that you could help them with?",
     placeholder: "e.g. They want to feel attractive again, but they've lost all confidence in their body.",
+  },
+  {
+    id: "audienceLanguage",
+    label: "Audience's Words",
+    prompt: "What words or phrases does your audience use most when talking about this topic?",
+    placeholder: "e.g. \"burnt out\", \"imposter syndrome\", \"stuck at 500 followers\"",
+  },
+  {
+    id: "differentiator",
+    label: "What Makes You Different",
+    prompt: "What makes you different from every competitor in your space?",
+    placeholder: "[ write here ]",
+    fillIn: ["Everyone else", "but I"],
   },
   {
     id: "coreOffer",
@@ -105,25 +124,6 @@ export const BRAND_QUESTIONS: BrandQuestion[] = [
     label: "Proof",
     prompt: "Do you have testimonials or case studies?",
     placeholder: 'Sarah K. — "I lost 9 kg in 3 months and finally love getting dressed."',
-  },
-  {
-    id: "originStory",
-    label: "Origin Story",
-    prompt: "What's your origin story — how did you get into this?",
-    placeholder: "e.g. I burned out in corporate and found freedom building my own audience.",
-  },
-  {
-    id: "beforeAfter",
-    label: "Before & After",
-    prompt: "What's the moment that changed everything — your \"before vs after\"?",
-    placeholder:
-      "e.g. Before: posting randomly with no plan. After: fully booked from Instagram alone.",
-  },
-  {
-    id: "audienceLanguage",
-    label: "Audience's Words",
-    prompt: "What words or phrases does your audience use most when talking about this topic?",
-    placeholder: "e.g. \"burnt out\", \"imposter syndrome\", \"stuck at 500 followers\"",
   },
   {
     id: "brandVoice",

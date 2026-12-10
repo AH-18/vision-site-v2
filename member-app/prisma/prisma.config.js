@@ -1,3 +1,6 @@
 module.exports = {
-  datasourceUrl: process.env.DATABASE_URL,
+  adapter: {
+    type: "nodeless",
+    url: process.env.DATABASE_URL,
+  },
 };
