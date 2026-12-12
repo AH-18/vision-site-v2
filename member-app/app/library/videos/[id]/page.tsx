@@ -6,16 +6,17 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import IdentityQuickView from "@/components/IdentityQuickView";
-import { getAllTemplates, type Template } from "@/lib/templates";
+import type { Template } from "@/lib/templates";
 
 export default function TemplateDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [template, setTemplate] = useState<Template | null | undefined>(undefined);
 
-  // Pushed templates (from the Review GUI) live in localStorage, so look the
-  // template up client-side after mount rather than as a server component.
   useEffect(() => {
-    setTemplate(getAllTemplates().find((t) => t.id === id) ?? null);
+    fetch(`/api/templates/${id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then(setTemplate)
+      .catch(() => setTemplate(null));
   }, [id]);
 
   if (template === undefined) return null;

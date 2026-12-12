@@ -44,7 +44,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   pages: {
     signIn: "/login",
-    signUp: "/signup",
   },
   callbacks: {
     async jwt({ token, user }) {

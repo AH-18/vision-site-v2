@@ -62,15 +62,16 @@ export default function ProfilePage() {
   // false = Not Sure Yet (box hidden, answer stays blank).
   const [knows, setKnows] = useState<Partial<Record<BrandQuestionId, boolean>>>({});
 
-  // Read saved answers on mount — localStorage isn't available during server render.
+  // Read saved answers on mount — they come from the server via fetch.
   useEffect(() => {
-    const saved = loadBrandProfile();
-    setBrand(saved);
-    const initialKnows: Partial<Record<BrandQuestionId, boolean>> = {};
-    BRAND_QUESTIONS.forEach((q) => {
-      if (q.allowUnknown && saved[q.id]?.trim()) initialKnows[q.id] = true;
+    loadBrandProfile().then((saved) => {
+      setBrand(saved);
+      const initialKnows: Partial<Record<BrandQuestionId, boolean>> = {};
+      BRAND_QUESTIONS.forEach((q) => {
+        if (q.allowUnknown && saved[q.id]?.trim()) initialKnows[q.id] = true;
+      });
+      setKnows(initialKnows);
     });
-    setKnows(initialKnows);
   }, []);
 
   // Fetch the signed-in user's real profile data (username, email, posts made).
@@ -97,8 +98,15 @@ export default function ProfilePage() {
     }
   }
 
-  function handleSave() {
-    saveBrandProfile(brand);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  async function handleSave() {
+    setSaving(true);
+    setSaved(false);
+    const ok = await saveBrandProfile(brand);
+    setSaving(false);
+    setSaved(ok);
   }
 
   return (
@@ -231,9 +239,10 @@ export default function ProfilePage() {
 
         <button
           onClick={handleSave}
-          className="mt-6 w-full insta-gradient-bg py-3 font-mono text-xs uppercase tracking-[0.2em] text-white"
+          disabled={saving}
+          className="mt-6 w-full insta-gradient-bg py-3 font-mono text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
         >
-          Save Changes
+          {saving ? "Saving..." : saved ? "Saved" : "Save Changes"}
         </button>
       </div>
     </div>

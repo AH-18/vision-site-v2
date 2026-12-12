@@ -10,13 +10,8 @@ import {
   updateScrapedVideoStatus,
   type ScrapedVideo,
 } from "@/lib/scrapedVideos";
-import {
-  pushTemplate,
-  getAllTemplates,
-  type Template,
-  type TemplateFormat,
-  type TemplatePillar,
-} from "@/lib/templates";
+import type { Template, TemplateFormat, TemplatePillar } from "@/lib/templates";
+import type { Sequence } from "@/lib/sequences";
 
 const FORMATS: TemplateFormat[] = [
   "B-Roll",
@@ -29,13 +24,6 @@ const FORMATS: TemplateFormat[] = [
   "Heavy Edit",
 ];
 const PILLARS: TemplatePillar[] = ["Educational", "Nurturing", "Storytelling", "Entertaining"];
-
-function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 function linesToList(text: string) {
   return text
@@ -64,6 +52,11 @@ export default function ReviewVideoPage() {
   const [textChecked, setTextChecked] = useState(false);
   const [photoReady, setPhotoReady] = useState(false);
 
+  const [sequences, setSequences] = useState<Sequence[]>([]);
+  const [sequenceIds, setSequenceIds] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
   useEffect(() => {
     const v = getScrapedVideoById(id) ?? null;
     setVideo(v);
@@ -72,6 +65,19 @@ export default function ReviewVideoPage() {
       setNicheExamples(v.videoUrl);
     }
   }, [id]);
+
+  useEffect(() => {
+    fetch("/api/sequences")
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setSequences)
+      .catch(() => setSequences([]));
+  }, []);
+
+  function toggleSequence(seqId: string) {
+    setSequenceIds((prev) =>
+      prev.includes(seqId) ? prev.filter((s) => s !== seqId) : [...prev, seqId]
+    );
+  }
 
   if (video === undefined) return null;
 
@@ -112,33 +118,41 @@ export default function ReviewVideoPage() {
     router.push("/admin/review");
   }
 
-  function handleApprove() {
+  async function handleApprove() {
     if (!readyToPush || !video) return;
 
-    const existing = getAllTemplates();
-    const nextTrendNumber = Math.max(0, ...existing.map((t) => t.trendNumber)) + 1;
-    const title = `Trend #${nextTrendNumber}`;
-    const templateId = `${slugify(title)}-${video.id}`;
-
-    const template: Template = {
-      id: templateId,
-      trendNumber: nextTrendNumber,
-      title,
-      date: video.scrapedAt,
-      format,
-      pillar,
-      description: description.trim(),
-      compositionGuide: compositionGuide.trim(),
-      suggestedAudio: linesToList(suggestedAudio),
-      textOnScreen: textOnScreen.trim(),
-      nicheExamples: linesToList(nicheExamples),
-      captionVariants: linesToList(captionVariants),
-      trending: false,
-    };
-
-    pushTemplate(template);
-    updateScrapedVideoStatus(id, "pushed", templateId);
-    router.push("/admin/review");
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/admin/templates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          format,
+          pillar,
+          description: description.trim(),
+          compositionGuide: compositionGuide.trim(),
+          suggestedAudio: linesToList(suggestedAudio),
+          textOnScreen: textOnScreen.trim(),
+          nicheExamples: linesToList(nicheExamples),
+          captionVariants: linesToList(captionVariants),
+          date: video.scrapedAt,
+          sourceId: video.id,
+          sequenceIds,
+        }),
+      });
+      const data: Template | { error: string } = await res.json();
+      if (!res.ok) {
+        setSubmitError("error" in data ? data.error : "Could not publish this template.");
+        return;
+      }
+      updateScrapedVideoStatus(id, "pushed", (data as Template).id);
+      router.push("/admin/review");
+    } catch {
+      setSubmitError("Could not publish this template.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -288,6 +302,25 @@ export default function ReviewVideoPage() {
 
         <Card>
           <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+            Add To Sequences (optional)
+          </span>
+          <div className="space-y-2">
+            {sequences.map((s) => (
+              <label key={s.id} className="flex items-center gap-2.5 text-sm text-grey-200">
+                <input
+                  type="checkbox"
+                  checked={sequenceIds.includes(s.id)}
+                  onChange={() => toggleSequence(s.id)}
+                  className="h-4 w-4 accent-gold"
+                />
+                {s.title}
+              </label>
+            ))}
+          </div>
+        </Card>
+
+        <Card>
+          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
             Before It Can Be Pushed
           </span>
           <div className="space-y-2.5">
@@ -321,6 +354,8 @@ export default function ReviewVideoPage() {
           </div>
         </Card>
 
+        {submitError && <p className="text-center text-sm text-red-400">{submitError}</p>}
+
         <div className="flex gap-3 pt-1">
           <button
             type="button"
@@ -332,10 +367,10 @@ export default function ReviewVideoPage() {
           <button
             type="button"
             onClick={handleApprove}
-            disabled={!readyToPush}
-            className="flex-1 rounded-full border border-gold/60 bg-grey-950/90 py-3 font-mono text-xs uppercase tracking-[0.2em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)] disabled:cursor-not-allowed"
+            disabled={!readyToPush || submitting}
+            className="flex-1 rounded-full border border-gold/60 bg-grey-950/90 py-3 font-mono text-xs uppercase tracking-[0.2em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Accept
+            {submitting ? "Publishing..." : "Accept"}
           </button>
         </div>
       </div>

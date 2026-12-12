@@ -15,7 +15,7 @@ export default function IdentityQuickView() {
 
   // Read on mount — localStorage isn't available during server render.
   useEffect(() => {
-    setBrand(loadBrandProfile());
+    loadBrandProfile().then(setBrand);
   }, []);
 
   const answered = BRAND_QUESTIONS.filter((q) => brand[q.id]?.trim());

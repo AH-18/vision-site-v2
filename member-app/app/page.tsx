@@ -3,30 +3,28 @@ import Card from "@/components/Card";
 import PageHeader from "@/components/PageHeader";
 import ProgressBar from "@/components/ProgressBar";
 import { getLevelProgress } from "@/lib/levels";
-import { SEQUENCES } from "@/lib/sequences";
 import { COURSES } from "@/lib/courses";
+import { getSequences, getTrendingTemplates } from "@/lib/content";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
-// Placeholder data — swap for real records once the DB is wired up.
-const VIRAL_VIDEOS = [
-  { id: 1, title: "Viral Video #1" },
-  { id: 2, title: "Viral Video #2" },
-  { id: 3, title: "Viral Video #3" },
-];
-
+// "Users to watch" has no backing data model yet — still placeholder.
 const USERS_TO_WATCH = [
   { id: 1, name: "Creator One", handle: "@creator_one" },
   { id: 2, name: "Creator Two", handle: "@creator_two" },
   { id: 3, name: "Creator Three", handle: "@creator_three" },
 ];
 
-// Placeholder pick — real logic (level/quiz-based) comes later.
-const SUGGESTED_SEQUENCE = SEQUENCES[0];
-
 export default async function HomePage() {
   // Get the current user's session
   const session = await auth();
+
+  const [sequences, viralVideos] = await Promise.all([
+    getSequences(),
+    getTrendingTemplates(3),
+  ]);
+  // Placeholder pick — real logic (level/quiz-based) comes later.
+  const suggestedSequence = sequences[0];
   
   // Fetch user's actual postsMade from database
   let userPostsMade = 0;
@@ -129,15 +127,15 @@ export default async function HomePage() {
             View All
           </Link>
         </div>
-        <Link href={`/sequences/${SUGGESTED_SEQUENCE.id}`}>
+        <Link href={`/sequences/${suggestedSequence.id}`}>
           <Card>
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-xl">{SUGGESTED_SEQUENCE.title}</h3>
+              <h3 className="font-display text-xl">{suggestedSequence.title}</h3>
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
-                {SUGGESTED_SEQUENCE.goal}
+                {suggestedSequence.goal}
               </span>
             </div>
-            <p className="mt-2 text-sm text-grey-300">{SUGGESTED_SEQUENCE.description}</p>
+            <p className="mt-2 text-sm text-grey-300">{suggestedSequence.description}</p>
           </Card>
         </Link>
       </section>
@@ -145,16 +143,24 @@ export default async function HomePage() {
       {/* 4. This week's viral videos */}
       <section className="mb-6">
         <h2 className="mb-3 font-display text-2xl">This Week&apos;s Viral Videos</h2>
-        <div className="flex gap-3 overflow-x-auto pb-1">
-          {VIRAL_VIDEOS.map((v) => (
-            <Card key={v.id} className="w-32 shrink-0 p-0 overflow-hidden">
-              <div className="aspect-[9/16] w-full bg-grey-800" />
-              <span className="block px-2 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-300">
-                {v.title}
-              </span>
-            </Card>
-          ))}
-        </div>
+        {viralVideos.length > 0 ? (
+          <div className="flex gap-3 overflow-x-auto pb-1">
+            {viralVideos.map((v) => (
+              <Link key={v.id} href={`/library/videos/${v.id}`}>
+                <Card className="w-32 shrink-0 p-0 overflow-hidden">
+                  <div className="aspect-[9/16] w-full bg-grey-800" />
+                  <span className="block px-2 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-300">
+                    {v.title}
+                  </span>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <Card>
+            <p className="text-sm text-grey-300">No trending videos this week yet.</p>
+          </Card>
+        )}
       </section>
 
       {/* 5. Users to watch */}

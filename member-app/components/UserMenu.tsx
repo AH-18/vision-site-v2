@@ -29,7 +29,7 @@ export default function UserMenu() {
           </div>
           <button
             onClick={async () => {
-              await signOut({ redirect: true, redirectUrl: "/login" });
+              await signOut({ redirect: true });
             }}
             className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-grey-800 transition-colors"
           >

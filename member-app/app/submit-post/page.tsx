@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Card from "@/components/Card";
-import { SEQUENCES } from "@/lib/sequences";
+import type { Sequence } from "@/lib/sequences";
 import { getLevelProgress } from "@/lib/levels";
 
 export default function SubmitPostPage() {
@@ -14,6 +14,14 @@ export default function SubmitPostPage() {
   const [template, setTemplate] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [sequences, setSequences] = useState<Sequence[]>([]);
+
+  useEffect(() => {
+    fetch("/api/sequences")
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setSequences)
+      .catch(() => setSequences([]));
+  }, []);
 
   const handleSubmit = async () => {
     setError("");
@@ -101,7 +109,7 @@ export default function SubmitPostPage() {
           <option value="" className="bg-black text-grey-400">
             Select the template you used
           </option>
-          {SEQUENCES.map((s) => (
+          {sequences.map((s) => (
             <option key={s.id} value={s.id} className="bg-black text-grey-100">
               {s.title}
             </option>

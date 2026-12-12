@@ -1,15 +1,18 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
-import { SEQUENCES } from "@/lib/sequences";
+import { getSequences } from "@/lib/content";
 
-export default function SequencesPage() {
+export default async function SequencesPage() {
+  const sequences = await getSequences();
   return (
     <div>
       <PageHeader title="Your" gradientWord="Sequences" subtitle="Pick a goal to work toward" />
 
       <div className="space-y-3 px-6">
-        {SEQUENCES.map((seq) => (
+        {sequences.map((seq) => (
           <Link key={seq.id} href={`/sequences/${seq.id}`}>
             <Card className="py-4">
               <div className="flex items-center justify-between">

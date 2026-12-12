@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import FilterChip from "@/components/FilterChip";
 import Card from "@/components/Card";
 import { useEffect } from "react";
-import { getAllTemplates, type Template } from "@/lib/templates";
+import type { Template } from "@/lib/templates";
 
 const TYPE_FILTERS = [
   "All",
@@ -26,9 +26,11 @@ export default function LibraryVideosPage() {
   const [style, setStyle] = useState("All");
   const [templates, setTemplates] = useState<Template[]>([]);
 
-  // Pushed templates live in localStorage, so load client-side after mount.
   useEffect(() => {
-    setTemplates(getAllTemplates());
+    fetch("/api/templates")
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setTemplates)
+      .catch(() => setTemplates([]));
   }, []);
 
   const filtered = templates.filter(

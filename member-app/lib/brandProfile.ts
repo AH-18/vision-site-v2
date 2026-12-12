@@ -43,6 +43,8 @@ export interface BrandQuestion {
   // Optional: put each label above its field instead of beside it (use when
   // the labels are long).
   fillInStacked?: boolean;
+  // Optional: ask "do you know this yet?" before showing the answer box.
+  allowUnknown?: boolean;
 }
 
 export function joinFillIn(lead: string[], values: string[]): string {
@@ -174,14 +176,14 @@ export const SEQUENCE_QUESTION_MAP: Record<SequenceId, BrandQuestionId[]> = {
 export type BrandProfileAnswers = Partial<Record<BrandQuestionId, string>>;
 
 /** The questions (full objects, in order) relevant to one sequence. */
-export function getQuestionsForSequence(sequenceId: SequenceId): BrandQuestion[] {
-  const ids = SEQUENCE_QUESTION_MAP[sequenceId] ?? [];
+export function getQuestionsForSequence(sequenceId: string): BrandQuestion[] {
+  const ids = SEQUENCE_QUESTION_MAP[sequenceId as SequenceId] ?? [];
   return BRAND_QUESTIONS.filter((q) => ids.includes(q.id));
 }
 
 /** The user's saved answers, filtered down to just the ones a sequence needs. Blanks are skipped. */
 export function getAnswersForSequence(
-  sequenceId: SequenceId,
+  sequenceId: string,
   answers: BrandProfileAnswers
 ): { question: BrandQuestion; answer: string }[] {
   return getQuestionsForSequence(sequenceId)
@@ -189,26 +191,64 @@ export function getAnswersForSequence(
     .filter((entry) => entry.answer.length > 0);
 }
 
-// Placeholder persistence until accounts/DB are wired up (Postgres + Auth.js
-// per the tech-stack doc). Swap these two functions for real API calls once
-// that lands — nothing else in the app should need to change.
-const STORAGE_KEY = "vision_brand_profile";
+// Answers are stored per user in the "BrandProfile" table and read/written
+// through /api/profile/brand.
 
-export function loadBrandProfile(): BrandProfileAnswers {
+export const BRAND_QUESTION_IDS = BRAND_QUESTIONS.map((q) => q.id);
+
+// Answers saved in this browser before profiles moved to the database. They
+// are uploaded once, the first time the user's database profile is empty.
+const LEGACY_STORAGE_KEY = "vision_brand_profile";
+
+function readLegacyProfile(): BrandProfileAnswers {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
   }
 }
 
-export function saveBrandProfile(answers: BrandProfileAnswers) {
-  if (typeof window === "undefined") return;
+function clearLegacyProfile() {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
-    // localStorage unavailable (private mode, etc.) — fail silently, not fatal.
+    // localStorage unavailable — nothing to clear.
+  }
+}
+
+/** The signed-in user's saved answers. Returns {} if none or on error. */
+export async function loadBrandProfile(): Promise<BrandProfileAnswers> {
+  try {
+    const res = await fetch("/api/profile/brand", { cache: "no-store" });
+    if (!res.ok) return {};
+    const answers = (await res.json()) as BrandProfileAnswers;
+
+    const hasServerAnswers = Object.values(answers).some((v) => v?.trim());
+    if (!hasServerAnswers) {
+      const legacy = readLegacyProfile();
+      if (Object.values(legacy).some((v) => v?.trim())) {
+        if (await saveBrandProfile(legacy)) clearLegacyProfile();
+        return legacy;
+      }
+    }
+    return answers;
+  } catch {
+    return {};
+  }
+}
+
+/** Saves the signed-in user's answers. Resolves to true on success. */
+export async function saveBrandProfile(answers: BrandProfileAnswers): Promise<boolean> {
+  try {
+    const res = await fetch("/api/profile/brand", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(answers),
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
 }
