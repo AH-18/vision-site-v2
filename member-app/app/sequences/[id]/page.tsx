@@ -1,5 +1,7 @@
+export const dynamic = "force-dynamic";
+
 import { notFound } from "next/navigation";
-import { getSequenceById } from "@/lib/sequences";
+import { getSequenceById, getTemplatesForSequence } from "@/lib/content";
 import SequenceDetailClient from "@/components/SequenceDetailClient";
 
 export default async function SequenceDetailPage({
@@ -8,9 +10,11 @@ export default async function SequenceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const sequence = getSequenceById(id);
+  const sequence = await getSequenceById(id);
 
   if (!sequence) notFound();
 
-  return <SequenceDetailClient sequence={sequence} />;
+  const templates = await getTemplatesForSequence(id);
+
+  return <SequenceDetailClient sequence={sequence} templates={templates} />;
 }
