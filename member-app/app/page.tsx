@@ -122,7 +122,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/sequences"
-            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
+            className="text-glow font-mono text-[10px] uppercase tracking-[0.15em]"
           >
             View All
           </Link>
@@ -187,7 +187,7 @@ export default async function HomePage() {
           <h2 className="font-display text-2xl">Courses</h2>
           <Link
             href="/courses"
-            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
+            className="text-glow font-mono text-[10px] uppercase tracking-[0.15em]"
           >
             View All
           </Link>

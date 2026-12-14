@@ -93,8 +93,8 @@ model Template {
   trendNumber      Int
   title            String
   date             DateTime @db.Date
-  format           String // B-Roll, Talking, Carousel, etc.
-  pillar           String // Educational, Nurturing, etc.
+  format           String // Carousel, Video, B-Roll
+  pillar           String // Account style: Storyteller, Educator, Faceless, etc.
   description      String?
   compositionGuide String?
   textOnScreen     String?

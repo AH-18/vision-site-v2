@@ -104,6 +104,22 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
+/* Soft Instagram-hued glow around text, for small links that should stand
+   out (More filters, View All). */
+.text-glow {
+  color: var(--white);
+  text-shadow:
+    0 0 8px rgba(225, 48, 108, 0.9),
+    0 0 18px rgba(131, 58, 180, 0.6);
+  transition: text-shadow 0.2s ease;
+}
+.text-glow:hover {
+  text-shadow:
+    0 0 10px rgba(225, 48, 108, 1),
+    0 0 24px rgba(131, 58, 180, 0.8),
+    0 0 36px rgba(247, 119, 55, 0.5);
+}
+
 /* Frosted-glass panel — translucent + blurred, with a hairline border so it
    reads as glass rather than a flat dark box. */
 .glass-panel {

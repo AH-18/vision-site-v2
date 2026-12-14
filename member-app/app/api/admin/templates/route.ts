@@ -1,12 +1,13 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { toTemplate } from "@/lib/content";
+import { TEMPLATE_FORMATS, TEMPLATE_STYLES } from "@/lib/templates";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const FORMATS = ["B-Roll", "Talking", "Carousel", "Voiceover", "Green Screen", "Vlog", "No Face", "Heavy Edit"];
-const PILLARS = ["Educational", "Nurturing", "Storytelling", "Entertaining"];
+const FORMATS: readonly string[] = TEMPLATE_FORMATS.map((f) => f.value);
+const PILLARS: readonly string[] = TEMPLATE_STYLES;
 
 function slugify(text: string) {
   return text
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
   const sequenceIds = stringList(body.sequenceIds);
 
   if (!FORMATS.includes(format) || !PILLARS.includes(pillar)) {
-    return NextResponse.json({ error: "Unknown format or pillar" }, { status: 400 });
+    return NextResponse.json({ error: "Unknown type or style" }, { status: 400 });
   }
   if (!description || !compositionGuide || !textOnScreen) {
     return NextResponse.json(

@@ -10,20 +10,14 @@ import {
   updateScrapedVideoStatus,
   type ScrapedVideo,
 } from "@/lib/scrapedVideos";
-import type { Template, TemplateFormat, TemplatePillar } from "@/lib/templates";
+import {
+  TEMPLATE_FORMATS,
+  TEMPLATE_STYLES,
+  type Template,
+  type TemplateFormat,
+  type TemplatePillar,
+} from "@/lib/templates";
 import type { Sequence } from "@/lib/sequences";
-
-const FORMATS: TemplateFormat[] = [
-  "B-Roll",
-  "Talking",
-  "Carousel",
-  "Voiceover",
-  "Green Screen",
-  "Vlog",
-  "No Face",
-  "Heavy Edit",
-];
-const PILLARS: TemplatePillar[] = ["Educational", "Nurturing", "Storytelling", "Entertaining"];
 
 function linesToList(text: string) {
   return text
@@ -38,8 +32,8 @@ export default function ReviewVideoPage() {
   const [video, setVideo] = useState<ScrapedVideo | null | undefined>(undefined);
 
   // Template fields the reviewer writes up.
-  const [format, setFormat] = useState<TemplateFormat>("Talking");
-  const [pillar, setPillar] = useState<TemplatePillar>("Educational");
+  const [format, setFormat] = useState<TemplateFormat>("Video");
+  const [pillar, setPillar] = useState<TemplatePillar>("Educator");
   const [description, setDescription] = useState("");
   const [compositionGuide, setCompositionGuide] = useState("");
   const [suggestedAudio, setSuggestedAudio] = useState("");
@@ -215,21 +209,21 @@ export default function ReviewVideoPage() {
                   onChange={(e) => setFormat(e.target.value as TemplateFormat)}
                   className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
                 >
-                  {FORMATS.map((f) => (
-                    <option key={f} value={f}>
-                      {f}
+                  {TEMPLATE_FORMATS.map((f) => (
+                    <option key={f.value} value={f.value}>
+                      {f.label}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="flex-1 text-xs text-grey-400">
-                Pillar
+                Style
                 <select
                   value={pillar}
                   onChange={(e) => setPillar(e.target.value as TemplatePillar)}
                   className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
                 >
-                  {PILLARS.map((p) => (
+                  {TEMPLATE_STYLES.map((p) => (
                     <option key={p} value={p}>
                       {p}
                     </option>
