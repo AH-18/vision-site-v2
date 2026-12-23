@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import logo from "@/public/logo.png";
 import UserMenu from "./UserMenu";
 
 export default function TopBar() {
@@ -7,12 +8,10 @@ export default function TopBar() {
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3 bg-gradient-to-b from-black/90 to-transparent">
       <Link href="/" className="flex items-center">
         <Image
-          src="/logo.png"
+          src={logo}
           alt="Vision"
-          width={1920}
-          height={1080}
           priority
-          className="h-14 w-auto"
+          className="-ml-2 h-10 w-auto"
         />
       </Link>
 
