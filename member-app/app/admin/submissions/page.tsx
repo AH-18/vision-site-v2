@@ -1,5 +1,6 @@
 "use client";
 
+import Icon, { platformIcon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -13,12 +14,6 @@ type Submission = {
   rejectionReason: string | null;
   postedAt: string;
   user: { id: string; username: string; email: string };
-};
-
-const PLATFORM_ICON: Record<string, string> = {
-  instagram: "📸",
-  tiktok: "🎵",
-  youtube: "▶️",
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -197,7 +192,7 @@ export default function AdminSubmissionsPage() {
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span>{PLATFORM_ICON[s.platform] || "🔗"}</span>
+                        <Icon name={platformIcon(s.platform)} />
                         <p className="font-semibold text-grey-100">{s.user.username}</p>
                         <span className="text-xs text-grey-500">{s.user.email}</span>
                       </div>
@@ -269,13 +264,19 @@ export default function AdminSubmissionsPage() {
                             disabled={actingId === s.id}
                             className="px-4 py-2 text-sm bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-500/30 rounded-full font-bold transition-colors disabled:opacity-50"
                           >
-                            {actingId === s.id ? "Approving..." : "✓ Approve"}
+                            {actingId === s.id ? "Approving..." : (
+                              <>
+                                <Icon name="check" size={15} className="mr-1.5 align-[-0.15em]" />
+                                Approve
+                              </>
+                            )}
                           </button>
                           <button
                             onClick={() => startRejecting(s.id)}
                             className="px-4 py-2 text-sm bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-full font-bold transition-colors"
                           >
-                            ✕ Reject
+                            <Icon name="x" size={15} className="mr-1.5 align-[-0.15em]" />
+                            Reject
                           </button>
                         </div>
                       )}

@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -139,7 +140,7 @@ export default function SuperAdminPage() {
         return;
       }
 
-      setMessage(`✓ Admin "${formData.username}" created successfully!`);
+      setMessage(`Admin "${formData.username}" created successfully!`);
       setFormData({
         username: "",
         email: "",
@@ -337,7 +338,7 @@ export default function SuperAdminPage() {
                       className="w-4 h-4 cursor-pointer accent-gold"
                     />
                     <div>
-                      <p className="font-medium text-grey-100">📋 User Submissions</p>
+                      <p className="font-medium text-grey-100"><Icon name="clipboard" size={16} className="mr-1.5 align-[-0.15em] text-gold" />User Submissions</p>
                       <p className="text-xs text-grey-400">Review and approve/reject user submissions</p>
                     </div>
                   </label>
@@ -350,7 +351,7 @@ export default function SuperAdminPage() {
                       className="w-4 h-4 cursor-pointer accent-gold"
                     />
                     <div>
-                      <p className="font-medium text-grey-100">🎬 Videos Filtration</p>
+                      <p className="font-medium text-grey-100"><Icon name="film" size={16} className="mr-1.5 align-[-0.15em] text-gold" />Videos Filtration</p>
                       <p className="text-xs text-grey-400">Filter and curate video content</p>
                     </div>
                   </label>
@@ -439,7 +440,7 @@ export default function SuperAdminPage() {
                           }
                           className="w-4 h-4 cursor-pointer accent-gold"
                         />
-                        <p className="font-medium text-grey-100">📋 User Submissions</p>
+                        <p className="font-medium text-grey-100"><Icon name="clipboard" size={16} className="mr-1.5 align-[-0.15em] text-gold" />User Submissions</p>
                       </label>
                       <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-2xl hover:border-gold/50 transition-colors">
                         <input
@@ -450,7 +451,7 @@ export default function SuperAdminPage() {
                           }
                           className="w-4 h-4 cursor-pointer accent-gold"
                         />
-                        <p className="font-medium text-grey-100">🎬 Videos Filtration</p>
+                        <p className="font-medium text-grey-100"><Icon name="film" size={16} className="mr-1.5 align-[-0.15em] text-gold" />Videos Filtration</p>
                       </label>
                       <div className="flex gap-3 pt-2">
                         <button
@@ -474,12 +475,12 @@ export default function SuperAdminPage() {
                       )}
                       {admin.adminRoles.includes("SUBMISSIONS") && (
                         <span className="text-xs px-2 py-1 rounded-full bg-grey-800 border border-grey-700 text-grey-300">
-                          📋 Submissions
+                          <Icon name="clipboard" size={16} className="mr-1.5 align-[-0.15em] text-gold" />Submissions
                         </span>
                       )}
                       {admin.adminRoles.includes("VIDEOS") && (
                         <span className="text-xs px-2 py-1 rounded-full bg-grey-800 border border-grey-700 text-grey-300">
-                          🎬 Videos
+                          <Icon name="film" size={16} className="mr-1.5 align-[-0.15em] text-gold" />Videos
                         </span>
                       )}
                     </div>
@@ -495,10 +496,10 @@ export default function SuperAdminPage() {
           <h3 className="text-base font-display mb-3">About Admin Roles</h3>
           <div className="space-y-3 text-sm text-grey-400">
             <p>
-              <span className="text-gold font-medium">📋 User Submissions:</span> Admins can review, approve, or reject user post submissions with optional rejection reasons.
+              <span className="text-gold font-medium"><Icon name="clipboard" size={16} className="mr-1.5 align-[-0.15em] text-gold" />User Submissions:</span> Admins can review, approve, or reject user post submissions with optional rejection reasons.
             </p>
             <p>
-              <span className="text-gold font-medium">🎬 Videos Filtration:</span> Admins can filter, curate, and manage video content in the platform library.
+              <span className="text-gold font-medium"><Icon name="film" size={16} className="mr-1.5 align-[-0.15em] text-gold" />Videos Filtration:</span> Admins can filter, curate, and manage video content in the platform library.
             </p>
             <p className="pt-2 text-xs text-grey-500">
               Note: Admins can have one or both roles. All admin accounts must be created by a Super Admin.

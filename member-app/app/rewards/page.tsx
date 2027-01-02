@@ -1,3 +1,4 @@
+import Icon, { IconBadge } from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import ProgressBar from "@/components/ProgressBar";
@@ -24,7 +25,7 @@ export default async function RewardsPage() {
 
   return (
     <div>
-      <PageHeader title="Your" gradientWord="Rewards" subtitle="Level & progress" />
+      <PageHeader title="Your" gradientWord="Rewards" subtitle="Level and progress" />
 
       <div className="px-6">
         <Card className="mb-6">
@@ -33,11 +34,23 @@ export default async function RewardsPage() {
             <div className="aspect-video w-full max-w-md thumb" />
             <div>
               <p className="font-display text-xl">Post. Level Up. Repeat.</p>
-              <ul className="mt-3 space-y-2 text-sm text-grey-200">
-                <li>🎁 Free months</li>
-                <li>📣 Story shoutouts</li>
-                <li>🤝 Free community access</li>
-                <li>📞 1:1 call with Vision</li>
+              <ul className="mt-4 space-y-3 text-base text-grey-200">
+                <li className="flex items-center gap-3">
+                  <IconBadge name="gift" size={36} />
+                  Free months
+                </li>
+                <li className="flex items-center gap-3">
+                  <IconBadge name="megaphone" size={36} />
+                  Story shoutouts
+                </li>
+                <li className="flex items-center gap-3">
+                  <IconBadge name="users" size={36} />
+                  Free community access
+                </li>
+                <li className="flex items-center gap-3">
+                  <IconBadge name="phone" size={36} />
+                  1:1 call with Vision
+                </li>
               </ul>
             </div>
           </div>
@@ -79,7 +92,8 @@ export default async function RewardsPage() {
             href="/submissions"
             className="btn-secondary flex-1"
           >
-            📋 My Submissions
+            <Icon name="clipboard" />
+            My Submissions
           </Link>
         </div>
 

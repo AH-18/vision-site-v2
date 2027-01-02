@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -189,7 +190,8 @@ export default function ReviewVideoPage() {
                 rel="noopener noreferrer"
                 className="text-gold underline decoration-dotted underline-offset-4 hover:text-white"
               >
-                🔗 Open original reel ↗
+                <Icon name="link" size={15} className="mr-1.5 align-[-0.15em]" />
+                Open original reel
               </a>
             </p>
           </div>

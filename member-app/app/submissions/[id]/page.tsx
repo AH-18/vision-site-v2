@@ -1,3 +1,4 @@
+import Icon, { platformIcon } from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default async function SubmissionDetailPage({
     switch (status) {
       case "approved":
         return {
-          icon: "✅",
+          icon: "check" as const,
           title: "Approved",
           color: "text-green-400",
           bgColor: "bg-green-500/10",
@@ -40,7 +41,7 @@ export default async function SubmissionDetailPage({
         };
       case "rejected":
         return {
-          icon: "❌",
+          icon: "x" as const,
           title: "Rejected",
           color: "text-red-400",
           bgColor: "bg-red-500/10",
@@ -52,26 +53,13 @@ export default async function SubmissionDetailPage({
       case "pending":
       default:
         return {
-          icon: "⏳",
+          icon: "clock" as const,
           title: "Pending Review",
           color: "text-yellow-400",
           bgColor: "bg-yellow-500/10",
           borderColor: "border-yellow-500/50",
           message: "Your post is being reviewed. This usually takes 24-48 hours.",
         };
-    }
-  };
-
-  const getPlatformIcon = (platform: string) => {
-    switch (platform?.toLowerCase()) {
-      case "instagram":
-        return "📸";
-      case "tiktok":
-        return "🎵";
-      case "youtube":
-        return "▶️";
-      default:
-        return "📱";
     }
   };
 
@@ -91,7 +79,11 @@ export default async function SubmissionDetailPage({
           className={`mb-6 border ${statusDetails.borderColor} ${statusDetails.bgColor}`}
         >
           <div className="flex items-start gap-4">
-            <div className="text-4xl">{statusDetails.icon}</div>
+            <span
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${statusDetails.borderColor} ${statusDetails.bgColor}`}
+            >
+              <Icon name={statusDetails.icon} size={22} className={statusDetails.color} />
+            </span>
             <div className="flex-1">
               <h2 className={`font-display text-lg ${statusDetails.color}`}>
                 {statusDetails.title}
@@ -108,8 +100,8 @@ export default async function SubmissionDetailPage({
               <p className="label text-grey-500">
                 Platform
               </p>
-              <p className="mt-1 font-display text-base">
-                {getPlatformIcon(submission.platform)}{" "}
+              <p className="mt-1 flex items-center gap-2 font-display text-base">
+                <Icon name={platformIcon(submission.platform)} />
                 {submission.platform.charAt(0).toUpperCase() +
                   submission.platform.slice(1)}
               </p>

@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Link from "next/link";
 import Card from "@/components/Card";
 import PageHeader from "@/components/PageHeader";
@@ -60,7 +61,8 @@ export default async function HomePage() {
           href="/admin/review"
           className="btn-secondary btn-sm mb-3 mr-3"
         >
-          ⚙ Admin · Review GUI
+          <Icon name="sliders" size={16} />
+          Admin · Review GUI
         </Link>
       )}
 
@@ -70,7 +72,8 @@ export default async function HomePage() {
           href="/admin/submissions"
           className="btn-secondary btn-sm mb-3 mr-3"
         >
-          📋 Review Submissions
+          <Icon name="clipboard" size={16} />
+          Review Submissions
         </Link>
       )}
 
@@ -80,7 +83,8 @@ export default async function HomePage() {
           href="/admin/super"
           className="btn-secondary btn-sm mb-6"
         >
-          👑 Super Admin
+          <Icon name="crown" size={16} />
+          Super Admin
         </Link>
       )}
 

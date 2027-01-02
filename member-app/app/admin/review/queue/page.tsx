@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
@@ -43,7 +44,8 @@ function FlagBadges({ flags }: { flags: string[] }) {
           key={f}
           className="label text-gold/70"
         >
-          ⚑ {f}
+          <Icon name="flag" size={13} className="mr-1 align-[-0.1em]" />
+          {f}
         </span>
       ))}
     </div>

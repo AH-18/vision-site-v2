@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -83,7 +84,7 @@ export default function SubmitPostPage() {
 
       <Card className="mb-4">
         <label className="mb-3 flex items-center gap-2 font-display text-xl text-white">
-          Instagram Post Link <span className="text-gold">🔗</span>
+          Instagram Post Link <Icon name="link" size={20} />
         </label>
         <input
           type="url"

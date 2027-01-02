@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -69,7 +70,8 @@ export default function TemplateDetailPage() {
           <ul className="mt-2 space-y-1.5">
             {template.suggestedAudio.map((audio, i) => (
               <li key={i} className="text-sm text-grey-200">
-                🎵 {audio}
+                <Icon name="music" size={15} className="mr-1.5 align-[-0.15em] text-gold" />
+                {audio}
               </li>
             ))}
           </ul>
@@ -100,10 +102,14 @@ export default function TemplateDetailPage() {
                       rel="noopener noreferrer"
                       className="text-gold underline decoration-dotted underline-offset-4 transition-colors hover:text-white"
                     >
-                      🔗 View example reel ↗
+                      <Icon name="link" size={15} className="mr-1.5 align-[-0.15em]" />
+                      View example reel
                     </a>
                   ) : (
-                    <>🔗 {example}</>
+                    <>
+                      <Icon name="link" size={15} className="mr-1.5 align-[-0.15em] text-gold" />
+                      {example}
+                    </>
                   )}
                 </li>
               );

@@ -1,3 +1,4 @@
+import { IconBadge, platformIcon } from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import Card from "@/components/Card";
 import Link from "next/link";
@@ -28,19 +29,6 @@ export default async function SubmissionsPage() {
     }
   };
 
-  const getPlatformIcon = (platform: string) => {
-    switch (platform?.toLowerCase()) {
-      case "instagram":
-        return "📸";
-      case "tiktok":
-        return "🎵";
-      case "youtube":
-        return "▶️";
-      default:
-        return "📱";
-    }
-  };
-
   return (
     <div>
       <PageHeader
@@ -67,9 +55,7 @@ export default async function SubmissionsPage() {
                 <Card className="cursor-pointer">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex flex-1 items-center gap-4">
-                      <div className="text-3xl">
-                        {getPlatformIcon(submission.platform)}
-                      </div>
+                      <IconBadge name={platformIcon(submission.platform)} size={44} />
                       <div className="flex-1">
                         <h3 className="font-display text-base">
                           {submission.platform.charAt(0).toUpperCase() +
