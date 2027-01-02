@@ -10,20 +10,20 @@ export default function LibraryPage() {
         <div className="grid w-full max-w-xs grid-cols-2 gap-5">
           <Link
             href="/library/videos"
-            className="glass-panel insta-gradient-shadow flex aspect-square max-h-40 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
+            className="panel flex aspect-square max-h-40 p-3 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
           >
-            <span className="font-display text-2xl">Videos</span>
-            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
+            <span className="font-display text-[15px]">Videos</span>
+            <span className="label mt-2 text-grey-400">
               Browse templates
             </span>
           </Link>
 
           <Link
             href="/sequences"
-            className="glass-panel insta-gradient-shadow flex aspect-square max-h-40 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
+            className="panel flex aspect-square max-h-40 p-3 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
           >
-            <span className="font-display text-2xl">Sequences</span>
-            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
+            <span className="font-display text-[15px]">Sequences</span>
+            <span className="label mt-2 text-grey-400">
               Pick a goal
             </span>
           </Link>

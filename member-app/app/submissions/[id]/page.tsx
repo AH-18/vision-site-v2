@@ -93,7 +93,7 @@ export default async function SubmissionDetailPage({
           <div className="flex items-start gap-4">
             <div className="text-4xl">{statusDetails.icon}</div>
             <div className="flex-1">
-              <h2 className={`font-display text-2xl ${statusDetails.color}`}>
+              <h2 className={`font-display text-lg ${statusDetails.color}`}>
                 {statusDetails.title}
               </h2>
               <p className="mt-2 text-grey-300">{statusDetails.message}</p>
@@ -105,10 +105,10 @@ export default async function SubmissionDetailPage({
         <Card className="mb-6">
           <div className="space-y-4">
             <div className="border-b border-grey-700 pb-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              <p className="label text-grey-500">
                 Platform
               </p>
-              <p className="mt-1 font-display text-lg">
+              <p className="mt-1 font-display text-base">
                 {getPlatformIcon(submission.platform)}{" "}
                 {submission.platform.charAt(0).toUpperCase() +
                   submission.platform.slice(1)}
@@ -116,10 +116,10 @@ export default async function SubmissionDetailPage({
             </div>
 
             <div className="border-b border-grey-700 pb-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              <p className="label text-grey-500">
                 Posted Date
               </p>
-              <p className="mt-1 font-display text-lg">
+              <p className="mt-1 font-display text-base">
                 {new Date(submission.postedAt).toLocaleDateString("en-US", {
                   year: "numeric",
                   month: "long",
@@ -132,17 +132,17 @@ export default async function SubmissionDetailPage({
 
             {submission.externalPostId && (
               <div className="border-b border-grey-700 pb-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                <p className="label text-grey-500">
                   Post ID
                 </p>
-                <p className="mt-1 font-mono text-sm text-grey-300">
+                <p className="mt-1 text-sm text-grey-300">
                   {submission.externalPostId}
                 </p>
               </div>
             )}
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              <p className="label text-grey-500">
                 Submitted
               </p>
               <p className="mt-1 text-sm text-grey-300">
@@ -162,14 +162,14 @@ export default async function SubmissionDetailPage({
         <div className="flex gap-3">
           <Link
             href="/submissions"
-            className="flex-1 rounded-full border-2 border-grey-700 bg-transparent py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-white transition-all duration-200 hover:border-gold hover:bg-gold/5"
+            className="btn-secondary flex-1"
           >
             Back to Submissions
           </Link>
           {submission.status === "rejected" && (
             <Link
               href="/submit-post"
-              className="flex-1 rounded-full border-2 border-gold bg-transparent py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)]"
+              className="btn-primary flex-1"
             >
               Submit Again
             </Link>

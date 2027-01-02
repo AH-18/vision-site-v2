@@ -221,7 +221,7 @@ export default function SuperAdminPage() {
   };
 
   return (
-    <main className="min-h-screen bg-grey-950 text-grey-100 pt-24 pb-20">
+    <main className="min-h-screen text-grey-100 pt-24 pb-20">
       {isLoading ? (
         <div className="max-w-6xl mx-auto px-6 text-center">
           <p className="text-grey-400">Loading...</p>
@@ -235,11 +235,11 @@ export default function SuperAdminPage() {
         <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
-          <div className="flex items-center justify-between mb-2">
-            <h1 className="text-4xl font-bold tracking-tight">Super Admin</h1>
+          <div className="flex items-center justify-between gap-4 mb-2">
+            <h1 className="text-2xl font-display">Super Admin</h1>
             <Link
               href="/admin/review"
-              className="text-sm text-gold hover:text-gold/80 transition-colors"
+              className="shrink-0 text-sm text-gold hover:text-gold/80 transition-colors"
             >
               ← Back to Review
             </Link>
@@ -251,7 +251,7 @@ export default function SuperAdminPage() {
         {!showForm && (
           <button
             onClick={() => setShowForm(true)}
-            className="mb-8 px-6 py-3 bg-gold hover:bg-gold/90 text-grey-950 font-semibold rounded-lg transition-colors"
+            className="btn-primary mb-8"
           >
             + Create New Admin
           </button>
@@ -259,17 +259,17 @@ export default function SuperAdminPage() {
 
         {/* Create Admin Form */}
         {showForm && (
-          <div className="bg-grey-900 border border-grey-700 rounded-lg p-8 mb-12">
-            <h2 className="text-2xl font-bold tracking-tight mb-6">Create New Admin User</h2>
+          <div className="panel p-8 mb-12">
+            <h2 className="text-xl font-display mb-6">Create New Admin User</h2>
 
             {error && (
-              <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+              <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-2xl">
                 <p className="text-red-400 text-sm">{error}</p>
               </div>
             )}
 
             {message && (
-              <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+              <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-2xl">
                 <p className="text-green-400 text-sm">{message}</p>
               </div>
             )}
@@ -287,7 +287,7 @@ export default function SuperAdminPage() {
                   onChange={handleInputChange}
                   placeholder="admin_username"
                   required
-                  className="w-full px-4 py-2 bg-grey-800 border border-grey-700 rounded-lg text-grey-100 placeholder-grey-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors"
+                  className="field w-full"
                 />
               </div>
 
@@ -303,7 +303,7 @@ export default function SuperAdminPage() {
                   onChange={handleInputChange}
                   placeholder="admin@vision.com"
                   required
-                  className="w-full px-4 py-2 bg-grey-800 border border-grey-700 rounded-lg text-grey-100 placeholder-grey-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors"
+                  className="field w-full"
                 />
               </div>
 
@@ -319,7 +319,7 @@ export default function SuperAdminPage() {
                   onChange={handleInputChange}
                   placeholder="Generate or enter password"
                   required
-                  className="w-full px-4 py-2 bg-grey-800 border border-grey-700 rounded-lg text-grey-100 placeholder-grey-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-colors"
+                  className="field w-full"
                 />
               </div>
 
@@ -329,7 +329,7 @@ export default function SuperAdminPage() {
                   Admin Roles (select one or both)
                 </label>
                 <div className="space-y-3">
-                  <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-lg hover:border-gold/50 transition-colors">
+                  <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-2xl hover:border-gold/50 transition-colors">
                     <input
                       type="checkbox"
                       checked={formData.roles.submissions}
@@ -342,7 +342,7 @@ export default function SuperAdminPage() {
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-lg hover:border-gold/50 transition-colors">
+                  <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-2xl hover:border-gold/50 transition-colors">
                     <input
                       type="checkbox"
                       checked={formData.roles.videos}
@@ -362,14 +362,14 @@ export default function SuperAdminPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 px-6 py-3 bg-gold hover:bg-gold/90 disabled:bg-gold/50 text-grey-950 font-semibold rounded-lg transition-colors"
+                  className="btn-primary flex-1"
                 >
                   {loading ? "Creating..." : "Create Admin"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="flex-1 px-6 py-3 bg-grey-800 hover:bg-grey-700 text-grey-100 font-semibold rounded-lg transition-colors"
+                  className="btn-secondary flex-1"
                 >
                   Cancel
                 </button>
@@ -380,7 +380,7 @@ export default function SuperAdminPage() {
 
         {/* Existing Admins List */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold tracking-tight mb-6">Existing Admins</h2>
+          <h2 className="text-xl font-display mb-6">Existing Admins</h2>
 
           {adminsLoading ? (
             <p className="text-grey-400">Loading admins...</p>
@@ -391,14 +391,14 @@ export default function SuperAdminPage() {
               {admins.map((admin) => (
                 <div
                   key={admin.id}
-                  className="bg-grey-900 border border-grey-700 rounded-lg p-6"
+                  className="panel p-6"
                 >
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                       <div className="flex items-center gap-2">
                         <p className="font-semibold text-grey-100">{admin.username}</p>
                         {admin.isSuperAdmin && (
-                          <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-gold/20 text-gold border border-gold/40">
+                          <span className="label uppercase tracking-wide px-2 py-0.5 rounded-full bg-gold/20 text-gold border border-gold/40">
                             Super Admin
                           </span>
                         )}
@@ -410,13 +410,13 @@ export default function SuperAdminPage() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => startEditing(admin)}
-                          className="px-4 py-1.5 text-sm bg-grey-800 hover:bg-grey-700 text-grey-100 rounded-lg transition-colors"
+                          className="btn-secondary btn-sm"
                         >
                           Edit Roles
                         </button>
                         <button
                           onClick={() => deleteAdmin(admin.id, admin.username)}
-                          className="px-4 py-1.5 text-sm bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-lg transition-colors"
+                          className="px-4 py-1.5 text-sm bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-full font-bold transition-colors"
                         >
                           Delete
                         </button>
@@ -430,7 +430,7 @@ export default function SuperAdminPage() {
 
                   {editingId === admin.id ? (
                     <div className="mt-4 space-y-3">
-                      <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-lg hover:border-gold/50 transition-colors">
+                      <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-2xl hover:border-gold/50 transition-colors">
                         <input
                           type="checkbox"
                           checked={editRoles.submissions}
@@ -441,7 +441,7 @@ export default function SuperAdminPage() {
                         />
                         <p className="font-medium text-grey-100">📋 User Submissions</p>
                       </label>
-                      <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-lg hover:border-gold/50 transition-colors">
+                      <label className="flex items-center gap-3 cursor-pointer p-3 bg-grey-800 border border-grey-700 rounded-2xl hover:border-gold/50 transition-colors">
                         <input
                           type="checkbox"
                           checked={editRoles.videos}
@@ -455,13 +455,13 @@ export default function SuperAdminPage() {
                       <div className="flex gap-3 pt-2">
                         <button
                           onClick={() => saveRoles(admin.id)}
-                          className="px-4 py-2 text-sm bg-gold hover:bg-gold/90 text-grey-950 font-semibold rounded-lg transition-colors"
+                          className="btn-primary btn-sm"
                         >
                           Save
                         </button>
                         <button
                           onClick={cancelEditing}
-                          className="px-4 py-2 text-sm bg-grey-800 hover:bg-grey-700 text-grey-100 rounded-lg transition-colors"
+                          className="btn-secondary btn-sm"
                         >
                           Cancel
                         </button>
@@ -491,8 +491,8 @@ export default function SuperAdminPage() {
         </div>
 
         {/* Info Box */}
-        <div className="bg-grey-900 border border-grey-700 rounded-lg p-6">
-          <h3 className="text-lg font-semibold tracking-tight mb-3">About Admin Roles</h3>
+        <div className="panel p-6">
+          <h3 className="text-base font-display mb-3">About Admin Roles</h3>
           <div className="space-y-3 text-sm text-grey-400">
             <p>
               <span className="text-gold font-medium">📋 User Submissions:</span> Admins can review, approve, or reject user post submissions with optional rejection reasons.

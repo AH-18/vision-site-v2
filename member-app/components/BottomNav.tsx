@@ -71,8 +71,8 @@ export default function BottomNav() {
                   {item.icon}
                 </svg>
                 <span
-                  className={`font-mono text-[10px] uppercase tracking-[0.15em] ${
-                    active ? "insta-gradient-text" : "text-grey-400"
+                  className={`label ${
+                    active ? "font-bold insta-gradient-text" : "text-grey-400"
                   }`}
                 >
                   {item.label}
@@ -87,12 +87,8 @@ export default function BottomNav() {
       <svg width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#833AB4" />
-            <stop offset="25%" stopColor="#C13584" />
-            <stop offset="50%" stopColor="#E1306C" />
-            <stop offset="65%" stopColor="#FD1D1D" />
-            <stop offset="80%" stopColor="#F77737" />
-            <stop offset="100%" stopColor="#FCAF45" />
+            <stop offset="0%" stopColor="#FF7F9F" />
+            <stop offset="100%" stopColor="#EC4F7B" />
           </linearGradient>
         </defs>
       </svg>

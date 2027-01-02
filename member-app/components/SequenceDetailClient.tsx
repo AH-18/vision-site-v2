@@ -38,7 +38,7 @@ export default function SequenceDetailClient({
         </Card>
 
         {/* Suggestions — pulled from My Identity, scoped to only this sequence */}
-        <h2 className="mb-3 font-display text-xl">
+        <h2 className="mb-3 font-display text-lg">
           Your <span className="insta-gradient-text">Suggestions</span>
         </h2>
 
@@ -46,7 +46,7 @@ export default function SequenceDetailClient({
           <div className="mb-6 space-y-3">
             {suggestions.map(({ question, answer }) => (
               <Card key={question.id} className="py-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                <span className="label text-grey-500">
                   {question.label}
                 </span>
                 <p className="mt-1 text-sm text-grey-200">{answer}</p>
@@ -61,7 +61,7 @@ export default function SequenceDetailClient({
             </p>
             <Link
               href="/profile"
-              className="mx-auto mt-4 block w-full max-w-sm rounded-full border-2 border-gold bg-transparent py-3 text-center font-mono text-xs uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)] active:scale-95 active:bg-gold/20"
+              className="btn-primary mx-auto mt-4 block w-full max-w-sm"
             >
               Go To Profile
             </Link>
@@ -69,17 +69,17 @@ export default function SequenceDetailClient({
         )}
 
         {/* Templates in this sequence, in the order to post them */}
-        <h2 className="mb-3 font-display text-xl">Templates</h2>
+        <h2 className="mb-3 font-display text-lg">Templates</h2>
         {templates.length > 0 ? (
           <div className="space-y-3">
             {templates.map((t, i) => (
-              <Link key={t.id} href={`/library/videos/${t.id}`}>
+              <Link key={t.id} href={`/library/videos/${t.id}`} className="block">
                 <Card className="flex items-center gap-3 py-3">
-                  <span className="font-mono text-xs text-grey-500">{i + 1}</span>
-                  <div className="aspect-[9/16] w-10 shrink-0 rounded bg-grey-800" />
+                  <span className="label text-grey-500">{i + 1}</span>
+                  <div className="aspect-[9/16] w-10 shrink-0 thumb rounded-lg" />
                   <div>
                     <p className="text-sm text-grey-100">{t.title}</p>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                    <span className="label text-grey-500">
                       {t.format} · {t.pillar}
                     </span>
                   </div>

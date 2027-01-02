@@ -49,14 +49,16 @@ export default async function HomePage() {
 
   return (
     <div className="px-6">
-      <PageHeader title="Welcome Back," gradientWord="Creator" />
+      <div className="-mx-6">
+        <PageHeader title="Welcome Back," gradientWord="Creator" />
+      </div>
 
       {/* TEMP: role-gated shortcut to the scraping Review GUI. Remove once
           the Settings/nav gets a real "Staff" entry point. */}
       {canReviewVideos && (
         <Link
           href="/admin/review"
-          className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+          className="btn-secondary btn-sm mb-3 mr-3"
         >
           ⚙ Admin · Review GUI
         </Link>
@@ -66,7 +68,7 @@ export default async function HomePage() {
       {canReviewSubmissions && (
         <Link
           href="/admin/submissions"
-          className="mb-3 ml-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+          className="btn-secondary btn-sm mb-3 mr-3"
         >
           📋 Review Submissions
         </Link>
@@ -76,7 +78,7 @@ export default async function HomePage() {
       {isSuperAdmin && (
         <Link
           href="/admin/super"
-          className="mb-6 ml-3 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+          className="btn-secondary btn-sm mb-6"
         >
           👑 Super Admin
         </Link>
@@ -86,8 +88,8 @@ export default async function HomePage() {
       <Link href="/rewards" className="mb-6 block">
         <Card className="cursor-pointer transition-transform hover:scale-105">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-2xl">Your Progress</h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
+            <h2 className="font-display text-xl">Your Progress</h2>
+            <span className="label text-grey-400">
               {currentLevel ? `Level ${currentLevel.level}` : "Not Started"}
             </span>
           </div>
@@ -108,7 +110,7 @@ export default async function HomePage() {
 
       {/* 2. This week's highlights */}
       <section className="mb-6">
-        <h2 className="mb-3 font-display text-2xl">This Week&apos;s Highlights</h2>
+        <h2 className="mb-3 font-display text-xl">This Week&apos;s Highlights</h2>
         <Card>
           <p className="text-sm text-grey-300">Highlights placeholder</p>
         </Card>
@@ -117,12 +119,12 @@ export default async function HomePage() {
       {/* 3. Suggested sequence, based on level choice */}
       <section className="mb-6">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-2xl">
+          <h2 className="font-display text-xl">
             Suggested <span className="insta-gradient-text">Sequence</span>
           </h2>
           <Link
             href="/sequences"
-            className="text-glow font-mono text-[10px] uppercase tracking-[0.15em]"
+            className="text-link shrink-0"
           >
             View All
           </Link>
@@ -130,8 +132,8 @@ export default async function HomePage() {
         <Link href={`/sequences/${suggestedSequence.id}`}>
           <Card>
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-xl">{suggestedSequence.title}</h3>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              <h3 className="font-display text-lg">{suggestedSequence.title}</h3>
+              <span className="label shrink-0 text-grey-500">
                 {suggestedSequence.goal}
               </span>
             </div>
@@ -142,14 +144,14 @@ export default async function HomePage() {
 
       {/* 4. This week's viral videos */}
       <section className="mb-6">
-        <h2 className="mb-3 font-display text-2xl">This Week&apos;s Viral Videos</h2>
+        <h2 className="mb-3 font-display text-xl">This Week&apos;s Viral Videos</h2>
         {viralVideos.length > 0 ? (
           <div className="flex gap-3 overflow-x-auto pb-1">
             {viralVideos.map((v) => (
               <Link key={v.id} href={`/library/videos/${v.id}`}>
                 <Card className="w-32 shrink-0 p-0 overflow-hidden">
-                  <div className="aspect-[9/16] w-full bg-grey-800" />
-                  <span className="block px-2 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-300">
+                  <div className="aspect-[9/16] w-full thumb rounded-none" />
+                  <span className="label block px-2 py-2 text-grey-300">
                     {v.title}
                   </span>
                 </Card>
@@ -165,14 +167,14 @@ export default async function HomePage() {
 
       {/* 5. Users to watch */}
       <section className="mb-6">
-        <h2 className="mb-3 font-display text-2xl">Users To Watch</h2>
+        <h2 className="mb-3 font-display text-xl">Users To Watch</h2>
         <div className="space-y-3">
           {USERS_TO_WATCH.map((u) => (
             <Card key={u.id} className="flex items-center gap-4 py-3">
-              <div className="h-11 w-11 shrink-0 rounded-full border border-gold/40 bg-grey-800" />
+              <div className="h-11 w-11 shrink-0 rounded-full border border-gold/40 thumb" />
               <div>
                 <p className="text-sm text-grey-100">{u.name}</p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                <p className="label text-grey-500">
                   {u.handle}
                 </p>
               </div>
@@ -184,40 +186,31 @@ export default async function HomePage() {
       {/* 6. Courses */}
       <section className="mb-6">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-2xl">Courses</h2>
+          <h2 className="font-display text-xl">Courses</h2>
           <Link
             href="/courses"
-            className="text-glow font-mono text-[10px] uppercase tracking-[0.15em]"
+            className="text-link shrink-0"
           >
             View All
           </Link>
         </div>
         <div className="space-y-3">
           {COURSES.slice(0, 2).map((c) => (
-            <Link key={c.id} href={`/courses`}>
+            <Link key={c.id} href={`/courses`} className="block">
               <Card className="flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/5">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#coursesGrad)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full insta-gradient-bg text-ink">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg">{c.title}</h3>
+                  <h3 className="font-display text-base">{c.title}</h3>
                   <p className="text-sm text-grey-300">{c.desc}</p>
                 </div>
               </Card>
             </Link>
           ))}
         </div>
-        <svg width="0" height="0" className="absolute">
-          <defs>
-            <linearGradient id="coursesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#833AB4" />
-              <stop offset="50%" stopColor="#E1306C" />
-              <stop offset="100%" stopColor="#FCAF45" />
-            </linearGradient>
-          </defs>
-        </svg>
       </section>
     </div>
   );

@@ -3,7 +3,7 @@ export default function ProgressBar({ percent }: { percent: number }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-grey-800">
       <div
-        className="h-full insta-gradient-bg transition-[width]"
+        className="h-full rounded-full bg-[image:var(--line)] transition-[width]"
         style={{ width: `${clamped}%` }}
       />
     </div>

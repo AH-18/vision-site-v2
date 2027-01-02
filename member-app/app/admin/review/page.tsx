@@ -13,19 +13,19 @@ export default function ReviewHubPage() {
         <div className="grid w-full max-w-xs grid-cols-2 gap-5">
           <Link
             href="/admin/review/queue"
-            className="glass-panel insta-gradient-shadow flex aspect-square max-h-40 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
+            className="panel flex aspect-square max-h-40 p-3 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
           >
-            <span className="font-display text-2xl">Scraped</span>
-            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
+            <span className="font-display text-base">Scraped</span>
+            <span className="label mt-2 text-grey-400">
               From Apify
             </span>
           </Link>
           <Link
             href="/admin/review/new"
-            className="glass-panel insta-gradient-shadow flex aspect-square max-h-40 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
+            className="panel flex aspect-square max-h-40 p-3 flex-col items-center justify-center text-center transition-transform duration-200 hover:-translate-y-1"
           >
-            <span className="font-display text-2xl">Add</span>
-            <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
+            <span className="font-display text-base">Add</span>
+            <span className="label mt-2 text-grey-400">
               Manually
             </span>
           </Link>

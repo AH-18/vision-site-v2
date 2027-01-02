@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Inter, Space_Mono } from "next/font/google";
+import { Archivo, Covered_By_Your_Grace, Figtree } from "next/font/google";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
 import BottomNav from "@/components/BottomNav";
 import { AuthProvider } from "./providers";
 
-const bebas = Bebas_Neue({
+const archivo = Archivo({
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  subsets: ["latin"],
+});
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+const grace = Covered_By_Your_Grace({
   weight: "400",
-  variable: "--font-bebas",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  weight: ["200", "300", "400"],
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+  variable: "--font-grace",
   subsets: ["latin"],
 });
 
@@ -32,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bebas.variable} ${inter.variable} ${spaceMono.variable} h-full`}
+      className={`${archivo.variable} ${figtree.variable} ${grace.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-black text-white">
         <AuthProvider>

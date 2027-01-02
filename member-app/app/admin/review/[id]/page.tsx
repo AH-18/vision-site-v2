@@ -155,14 +155,14 @@ export default function ReviewVideoPage() {
 
       <div className="space-y-5 px-6 pb-24">
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Scraped Data
           </span>
           <div className="mt-2 space-y-1.5 text-sm text-grey-200">
             <p>
               <span className="text-grey-500">Account:</span> {video.account}
               {video.source === "manual" && (
-                <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.15em] text-gold/70">
+                <span className="label ml-2 text-gold/70">
                   Added manually
                 </span>
               )}
@@ -196,7 +196,7 @@ export default function ReviewVideoPage() {
         </Card>
 
         <Card>
-          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label mb-3 block text-grey-500">
             Template Write-Up
           </span>
 
@@ -207,7 +207,7 @@ export default function ReviewVideoPage() {
                 <select
                   value={format}
                   onChange={(e) => setFormat(e.target.value as TemplateFormat)}
-                  className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
+                  className="field mt-1 w-full"
                 >
                   {TEMPLATE_FORMATS.map((f) => (
                     <option key={f.value} value={f.value}>
@@ -221,7 +221,7 @@ export default function ReviewVideoPage() {
                 <select
                   value={pillar}
                   onChange={(e) => setPillar(e.target.value as TemplatePillar)}
-                  className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
+                  className="field mt-1 w-full"
                 >
                   {TEMPLATE_STYLES.map((p) => (
                     <option key={p} value={p}>
@@ -238,7 +238,7 @@ export default function ReviewVideoPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
 
@@ -248,7 +248,7 @@ export default function ReviewVideoPage() {
                 value={compositionGuide}
                 onChange={(e) => setCompositionGuide(e.target.value)}
                 rows={3}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
 
@@ -258,7 +258,7 @@ export default function ReviewVideoPage() {
                 value={suggestedAudio}
                 onChange={(e) => setSuggestedAudio(e.target.value)}
                 rows={2}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 font-mono text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
 
@@ -268,7 +268,7 @@ export default function ReviewVideoPage() {
                 value={textOnScreen}
                 onChange={(e) => setTextOnScreen(e.target.value)}
                 rows={2}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 font-mono text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
 
@@ -278,7 +278,7 @@ export default function ReviewVideoPage() {
                 value={nicheExamples}
                 onChange={(e) => setNicheExamples(e.target.value)}
                 rows={2}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 font-mono text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
 
@@ -288,14 +288,14 @@ export default function ReviewVideoPage() {
                 value={captionVariants}
                 onChange={(e) => setCaptionVariants(e.target.value)}
                 rows={3}
-                className="mt-1 w-full border border-grey-700 bg-black/40 p-2 text-sm text-grey-100"
+                className="field mt-1 w-full"
               />
             </label>
           </div>
         </Card>
 
         <Card>
-          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label mb-3 block text-grey-500">
             Add To Sequences (optional)
           </span>
           <div className="space-y-2">
@@ -314,7 +314,7 @@ export default function ReviewVideoPage() {
         </Card>
 
         <Card>
-          <span className="mb-3 block font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label mb-3 block text-grey-500">
             Before It Can Be Pushed
           </span>
           <div className="space-y-2.5">
@@ -354,7 +354,7 @@ export default function ReviewVideoPage() {
           <button
             type="button"
             onClick={handleReject}
-            className="flex-1 border border-grey-700 py-3 font-mono text-xs uppercase tracking-[0.2em] text-grey-200 transition-colors hover:border-red-500/50 hover:text-red-400"
+            className="btn-secondary flex-1"
           >
             Reject
           </button>
@@ -362,7 +362,7 @@ export default function ReviewVideoPage() {
             type="button"
             onClick={handleApprove}
             disabled={!readyToPush || submitting}
-            className="flex-1 rounded-full border border-gold/60 bg-grey-950/90 py-3 font-mono text-xs uppercase tracking-[0.2em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary flex-1"
           >
             {submitting ? "Publishing..." : "Accept"}
           </button>

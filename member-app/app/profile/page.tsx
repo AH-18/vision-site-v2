@@ -115,10 +115,10 @@ export default function ProfilePage() {
 
       <div className="px-6">
         <Card className="flex items-center gap-4">
-          <div className="h-16 w-16 shrink-0 rounded-full border-2 border-gold/50 bg-grey-800" />
+          <div className="h-16 w-16 shrink-0 rounded-full border-2 border-gold/50 thumb" />
           <div>
-            <h2 className="font-display text-2xl">{userInfo?.username ?? "—"}</h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400">
+            <h2 className="font-display text-xl">{userInfo?.username ?? "—"}</h2>
+            <span className="label text-grey-400">
               {currentLevel ? `Level ${currentLevel.level} · ${currentLevel.title}` : "Not Started"}
             </span>
           </div>
@@ -132,7 +132,7 @@ export default function ProfilePage() {
             { label: "About You", value: undefined },
           ].map((field) => (
             <Card key={field.label} className="py-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+              <span className="label text-grey-500">
                 {field.label}
               </span>
               <p className="mt-1 text-sm text-grey-200">{field.value || "—"}</p>
@@ -142,7 +142,7 @@ export default function ProfilePage() {
 
         {/* My Identity — powers the sequence-specific suggestions */}
         <div className="mt-6">
-          <h2 className="font-display text-xl">
+          <h2 className="font-display text-lg">
             My <span className="insta-gradient-text">Identity</span>
           </h2>
           <p className="mt-1 text-xs text-grey-300">
@@ -158,7 +158,7 @@ export default function ProfilePage() {
 
             return (
               <Card key={q.id} className="py-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                <span className="label text-grey-500">
                   {q.label}
                 </span>
                 <p className="mt-1 text-sm text-grey-200">{q.prompt}</p>
@@ -168,9 +168,9 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => handleKnowsChoice(q.id, true)}
-                      className={`flex-1 border py-2 font-mono text-[10px] uppercase tracking-[0.15em] ${
+                      className={`label flex-1 rounded-full border py-2 ${
                         knowsThis === true
-                          ? "border-gold/60 insta-gradient-text"
+                          ? "border-transparent font-bold text-ink insta-gradient-bg"
                           : "border-grey-700 text-grey-400"
                       }`}
                     >
@@ -179,9 +179,9 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => handleKnowsChoice(q.id, false)}
-                      className={`flex-1 border py-2 font-mono text-[10px] uppercase tracking-[0.15em] ${
+                      className={`label flex-1 rounded-full border py-2 ${
                         knowsThis === false
-                          ? "border-gold/60 text-grey-100"
+                          ? "border-transparent font-bold text-ink insta-gradient-bg"
                           : "border-grey-700 text-grey-400"
                       }`}
                     >
@@ -229,7 +229,7 @@ export default function ProfilePage() {
                     onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                     placeholder={q.placeholder}
                     rows={3}
-                    className="mt-3 w-full resize-none border border-grey-700 bg-black/40 p-3 text-sm text-grey-100 placeholder:text-grey-300 focus:border-gold/50 focus:outline-none"
+                    className="field mt-3 w-full resize-none"
                   />
                 )}
               </Card>
@@ -240,7 +240,7 @@ export default function ProfilePage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="mt-6 w-full insta-gradient-bg py-3 font-mono text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
+          className="btn-primary mt-6 w-full"
         >
           {saving ? "Saving..." : saved ? "Saved" : "Save Changes"}
         </button>

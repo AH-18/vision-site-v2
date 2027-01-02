@@ -55,7 +55,7 @@ export default async function SubmissionsPage() {
             <p className="text-grey-400">No submissions yet</p>
             <Link
               href="/submit-post"
-              className="mt-4 inline-block rounded-full border-2 border-gold bg-transparent px-6 py-2 font-mono text-xs uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-gold/10 hover:shadow-[0_0_20px_rgba(225,48,108,0.45)]"
+              className="btn-primary mt-4"
             >
               Submit Your First Post
             </Link>
@@ -63,15 +63,15 @@ export default async function SubmissionsPage() {
         ) : (
           <div className="space-y-3 pb-6">
             {submissions.map((submission) => (
-              <Link key={submission.id} href={`/submissions/${submission.id}`}>
-                <Card className="cursor-pointer transition-all hover:border-gold/50 hover:shadow-[0_0_20px_rgba(225,48,108,0.2)]">
+              <Link key={submission.id} href={`/submissions/${submission.id}`} className="block">
+                <Card className="cursor-pointer">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex flex-1 items-center gap-4">
                       <div className="text-3xl">
                         {getPlatformIcon(submission.platform)}
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-display text-lg">
+                        <h3 className="font-display text-base">
                           {submission.platform.charAt(0).toUpperCase() +
                             submission.platform.slice(1)}{" "}
                           Post
@@ -90,14 +90,14 @@ export default async function SubmissionsPage() {
                     </div>
                     <div className="flex flex-col items-end gap-2">
                       <span
-                        className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] ${getStatusBadgeColor(
+                        className={`label rounded-full border px-3 py-1 ${getStatusBadgeColor(
                           submission.status
                         )}`}
                       >
                         {submission.status}
                       </span>
                       {submission.externalPostId && (
-                        <span className="text-[10px] text-grey-500">
+                        <span className="label text-grey-500">
                           ID: {submission.externalPostId.slice(0, 8)}...
                         </span>
                       )}

@@ -27,7 +27,7 @@ export default function SignUpPage() {
   // Show loading state while checking authentication
   if (status === "loading") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-grey-950">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-centre">
           <p className="text-grey-400">Loading...</p>
         </div>
@@ -38,7 +38,7 @@ export default function SignUpPage() {
   // Redirect will happen in useEffect, but show loading
   if (status === "authenticated") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-grey-950">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-centre">
           <p className="text-grey-400">Redirecting...</p>
         </div>
@@ -93,16 +93,16 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-grey-950">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-md px-6">
         <div className="text-center mb-8">
-          <h1 className="font-display text-4xl mb-2">Create Account</h1>
+          <h1 className="font-display text-3xl mb-2">Create Account</h1>
           <p className="text-grey-400">Join the Vision Creator League</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="bg-red-500/20 border border-red-500 rounded-lg p-4 text-red-200 text-sm">
+            <div className="bg-red-500/20 border border-red-500 rounded-2xl p-4 text-red-200 text-sm">
               {error}
             </div>
           )}
@@ -117,7 +117,7 @@ export default function SignUpPage() {
               value={formData.username}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 rounded-lg bg-grey-900 border border-grey-700 text-white placeholder:text-grey-500 focus:outline-none focus:border-gold"
+              className="field w-full"
               placeholder="creator_name"
             />
           </div>
@@ -132,7 +132,7 @@ export default function SignUpPage() {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 rounded-lg bg-grey-900 border border-grey-700 text-white placeholder:text-grey-500 focus:outline-none focus:border-gold"
+              className="field w-full"
               placeholder="you@example.com"
             />
           </div>
@@ -147,7 +147,7 @@ export default function SignUpPage() {
               value={formData.password}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 rounded-lg bg-grey-900 border border-grey-700 text-white placeholder:text-grey-500 focus:outline-none focus:border-gold"
+              className="field w-full"
               placeholder="••••••••"
             />
           </div>
@@ -162,7 +162,7 @@ export default function SignUpPage() {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2 rounded-lg bg-grey-900 border border-grey-700 text-white placeholder:text-grey-500 focus:outline-none focus:border-gold"
+              className="field w-full"
               placeholder="••••••••"
             />
           </div>
@@ -170,7 +170,7 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gold/90 hover:bg-gold text-grey-950 font-bold py-2 px-4 rounded-lg transition-colors disabled:opacity-50"
+            className="btn-primary w-full"
           >
             {loading ? "Creating Account..." : "Sign Up"}
           </button>

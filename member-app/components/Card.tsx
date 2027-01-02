@@ -9,7 +9,7 @@ export default function Card({
 }) {
   return (
     <div
-      className={`border border-grey-800 bg-white/[0.02] p-6 transition-colors hover:border-gold/40 ${className}`}
+      className={`panel ${className}`}
     >
       {children}
     </div>

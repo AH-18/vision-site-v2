@@ -36,31 +36,34 @@ export default function TemplateDetailPage() {
     <div>
       <IdentityQuickView />
 
-      <PageHeader
-        title={template.title}
-        subtitle={`${template.format} · ${template.pillar} · ${template.date}`}
-      />
+      {/* Leaves room for the floating My Identity button */}
+      <div className="pt-12">
+        <PageHeader
+          title={template.title}
+          subtitle={`${template.format} · ${template.pillar} · ${template.date}`}
+        />
+      </div>
 
       <div className="space-y-5 px-6 pb-6">
         {/* Preview */}
-        <div className="mx-auto aspect-[9/16] w-full max-w-[220px] rounded bg-grey-800" />
+        <div className="mx-auto aspect-[9/16] w-full max-w-[220px] thumb" />
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Description
           </span>
           <p className="mt-2 text-sm text-grey-200">{template.description}</p>
         </Card>
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Composition Guide
           </span>
           <p className="mt-2 text-sm text-grey-200">{template.compositionGuide}</p>
         </Card>
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Suggested Audio
           </span>
           <ul className="mt-2 space-y-1.5">
@@ -73,16 +76,16 @@ export default function TemplateDetailPage() {
         </Card>
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Text On Screen
           </span>
-          <p className="mt-2 border border-grey-700 bg-black/40 p-3 font-mono text-sm leading-relaxed text-grey-100">
+          <p className="field mt-2">
             {template.textOnScreen}
           </p>
         </Card>
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Niche Examples
           </span>
           <ul className="mt-2 space-y-1.5">
@@ -109,7 +112,7 @@ export default function TemplateDetailPage() {
         </Card>
 
         <Card>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Caption Outline
           </span>
           <div className="mt-2 space-y-3">
@@ -124,13 +127,13 @@ export default function TemplateDetailPage() {
         <div className="flex gap-3 pt-1">
           <button
             type="button"
-            className="flex-1 border border-grey-700 py-3 font-mono text-xs uppercase tracking-[0.2em] text-grey-200 transition-colors hover:border-gold/50"
+            className="btn-secondary flex-1"
           >
             Edit Prompt
           </button>
           <button
             type="button"
-            className="flex-1 rounded-full border border-gold/60 bg-grey-950/90 py-3 font-mono text-xs uppercase tracking-[0.2em] text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+            className="btn-primary flex-1"
           >
             Quick Schedule
           </button>

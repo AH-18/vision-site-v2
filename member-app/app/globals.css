@@ -1,37 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  /* Vision design tokens — extracted from gold_vision_website.html */
-  --black: #0d0d0d;
-  --grey-950: #0a0a0a;
-  --grey-900: #111111;
-  --grey-850: #161616;
-  --grey-800: #1c1c1c;
-  --grey-700: #2a2a2a;
-  --grey-600: #3d3d3d;
-  --grey-500: #555555;
-  --grey-400: #787878;
-  --grey-300: #a0a0a0;
-  --grey-200: #c8c8c8;
-  --grey-100: #e0e0e0;
-  --white: #f0ede8;
+  /* Vision design tokens, taken from the landing page (dynamic.html) */
+  --black: #1a1e2b;
+  --grey-950: #141722;
+  --grey-900: #1f2433;
+  --grey-850: #293449;
+  --grey-800: #31384c;
+  --grey-700: #434b62;
+  --grey-600: #5a637b;
+  --grey-500: #96a2b6;
+  --grey-400: #a9b4c6;
+  --grey-300: #c3cddb;
+  --grey-200: #d3dce6;
+  --grey-100: #eff5f9;
+  --white: #ffffff;
+  --ink: #15171f;
 
-  --gold: #e1306c;
-  --gold-light: #fd8d3c;
-  --gold-dim: #b0205c;
-  --gold-glow: rgba(225, 48, 108, 0.2);
-  --gold-glow-strong: rgba(225, 48, 108, 0.55);
+  /* Pink accent ("gold" is the historical token name used across the app) */
+  --gold: #ff7d9f;
+  --gold-light: #ffb3c6;
+  --gold-dim: #ec4f7b;
+  --ice: #b9e2f5;
 
-  /* Real Instagram gradient: purple -> pink -> red -> orange -> yellow */
+  /* Logo gradient, pink to ice blue: buttons, chips, icon circles */
   --insta-gradient: linear-gradient(
     45deg,
-    #833ab4 0%,
-    #c13584 25%,
-    #e1306c 50%,
-    #fd1d1d 65%,
-    #f77737 80%,
-    #fcaf45 100%
+    #f3a9c3 0%,
+    #f6c3d5 25%,
+    #fbe3ec 50%,
+    #e3f3f9 65%,
+    #bfe0ee 80%,
+    #98c3dc 100%
   );
+  /* Highlighted words in headlines */
+  --hot: linear-gradient(95deg, #ff7f9f, #ec4f7b);
+  /* Progress lines */
+  --line: linear-gradient(90deg, #98c3dc, #ff7f9f, #ec4f7b);
 
   --background: var(--black);
   --foreground: var(--white);
@@ -51,80 +56,198 @@
   --color-grey-200: var(--grey-200);
   --color-grey-100: var(--grey-100);
   --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-ice: var(--ice);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dim: var(--gold-dim);
 
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-display: var(--font-bebas), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
-  --font-mono: var(--font-space-mono), monospace;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
+  --font-hand: var(--font-grace), cursive;
 }
 
 body {
-  background:
-    radial-gradient(circle at 18% 20%, rgba(131, 58, 180, 0.14), transparent 42%),
-    radial-gradient(circle at 82% 15%, rgba(253, 29, 29, 0.09), transparent 45%),
-    radial-gradient(circle at 55% 85%, rgba(247, 119, 55, 0.07), transparent 50%),
-    var(--background);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-weight: 200;
+  font-weight: 400;
   min-height: 100vh;
 }
 
-/* Reusable Instagram-gradient text/background utilities, matching the marketing site */
+/* The landing page's blue and pink glow, held still behind every screen */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 4% 30%, rgba(74, 118, 158, 0.5), transparent 72%),
+    radial-gradient(ellipse 60% 55% at 98% 72%, rgba(150, 56, 92, 0.42), transparent 72%),
+    var(--black);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #f6b8cd;
+  outline-offset: 3px;
+}
+
+/* In the components layer so Tailwind utilities on an element still win */
+@layer components {
+  .font-display {
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .hand {
+    font-family: var(--font-grace), cursive;
+    font-size: 27px;
+    line-height: 1.05;
+    color: #ffb3c6;
+  }
+
+  .label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-family: var(--font-archivo), sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 0.3s, border-color 0.3s;
+  }
+  .btn-primary {
+    color: var(--ink);
+    background: var(--insta-gradient);
+    border: 1px solid transparent;
+    background-origin: border-box;
+  }
+  .btn-secondary {
+    color: var(--white);
+    background: rgba(20, 23, 34, 0.5);
+    border: 1px solid var(--grey-600);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-secondary:hover {
+    border-color: var(--grey-300);
+  }
+  .btn-primary:disabled,
+  .btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+
+  /* Boxes: navy with a soft pink and blue glow in the corners */
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 150, 178, 0.27);
+    background: var(--grey-900);
+    box-shadow: 0 0 26px rgba(236, 110, 150, 0.12);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+    background:
+      radial-gradient(ellipse 75% 120% at 0% 0%, rgba(255, 125, 159, 0.34), transparent 70%),
+      radial-gradient(ellipse 75% 120% at 100% 100%, rgba(126, 182, 222, 0.34), transparent 70%);
+  }
+  @media (hover: hover) {
+    .panel:hover {
+      border-color: rgba(255, 150, 178, 0.55);
+      box-shadow: 0 0 34px rgba(236, 110, 150, 0.26);
+    }
+    .panel:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* Form fields */
+  .field {
+    color-scheme: dark;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--grey-700);
+    background: var(--grey-950);
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .field::placeholder {
+    color: var(--grey-500);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  /* Empty picture and video slots */
+  .thumb {
+    border-radius: 16px;
+    background:
+      radial-gradient(ellipse 90% 70% at 0% 0%, rgba(255, 125, 159, 0.3), transparent 70%),
+      radial-gradient(ellipse 90% 70% at 100% 100%, rgba(126, 182, 222, 0.34), transparent 70%),
+      var(--grey-850);
+  }
+
+  .text-link {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .text-link:hover {
+    color: var(--gold-light);
+  }
+}
+
 .insta-gradient-bg {
   background: var(--insta-gradient);
 }
 .insta-gradient-text {
-  background: var(--insta-gradient);
+  background: var(--hot);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-}
-.insta-gradient-border {
-  border-image: var(--insta-gradient) 1;
-}
-
-/* Layered colored shadow approximating the Instagram gradient glow
-   (box-shadow can't render a real gradient, so this stacks the gradient's
-   key hues — purple, pink/red, orange — at increasing blur). Centered (no
-   y-offset) so it halos the whole shape evenly instead of pooling at the
-   bottom. */
-.insta-gradient-shadow {
-  box-shadow:
-    0 0 22px rgba(131, 58, 180, 0.35),
-    0 0 38px rgba(225, 48, 108, 0.3),
-    0 0 54px rgba(247, 119, 55, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-/* Soft Instagram-hued glow around text, for small links that should stand
-   out (More filters, View All). */
-.text-glow {
-  color: var(--white);
-  text-shadow:
-    0 0 8px rgba(225, 48, 108, 0.9),
-    0 0 18px rgba(131, 58, 180, 0.6);
-  transition: text-shadow 0.2s ease;
-}
-.text-glow:hover {
-  text-shadow:
-    0 0 10px rgba(225, 48, 108, 1),
-    0 0 24px rgba(131, 58, 180, 0.8),
-    0 0 36px rgba(247, 119, 55, 0.5);
-}
-
-/* Frosted-glass panel — translucent + blurred, with a hairline border so it
-   reads as glass rather than a flat dark box. */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.045);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
 }

@@ -28,7 +28,7 @@ function byAccount(a: ScrapedVideo, b: ScrapedVideo) {
 
 function ScoreBadge({ score }: { score: number }) {
   return (
-    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-grey-500">
+    <span className="label text-grey-500">
       score {score}
     </span>
   );
@@ -41,7 +41,7 @@ function FlagBadges({ flags }: { flags: string[] }) {
       {flags.map((f) => (
         <span
           key={f}
-          className="font-mono text-[9px] uppercase tracking-[0.1em] text-gold/70"
+          className="label text-gold/70"
         >
           ⚑ {f}
         </span>
@@ -52,18 +52,18 @@ function FlagBadges({ flags }: { flags: string[] }) {
 
 function CandidateCard({ v }: { v: ScoredVideo }) {
   return (
-    <Link href={`/admin/review/${v.id}`}>
+    <Link href={`/admin/review/${v.id}`} className="block">
       <Card className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold">
+          <div className="flex flex-wrap items-center gap-x-2">
+            <span className="label text-gold">
               {v.account}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+            <span className="label text-grey-500">
               · {formatViews(v.views)} views · {v.scrapedAt}
             </span>
             {v.source === "manual" && (
-              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gold/70">
+              <span className="label text-gold/70">
                 · manual
               </span>
             )}
@@ -74,7 +74,7 @@ function CandidateCard({ v }: { v: ScoredVideo }) {
           </p>
           <FlagBadges flags={v.flags} />
         </div>
-        <span className="shrink-0 font-mono text-xs uppercase tracking-[0.15em] text-grey-400">
+        <span className="label shrink-0 text-grey-400">
           Review →
         </span>
       </Card>
@@ -108,20 +108,20 @@ export default function ReviewQueuePage() {
 
       <div className="space-y-3 px-6 pb-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl">
+          <h2 className="font-display text-lg">
             Pending{" "}
-            <span className="font-mono text-sm text-grey-500">({totalPending})</span>
+            <span className="text-sm text-grey-500">({totalPending})</span>
           </h2>
           <Link
             href="/admin/review"
-            className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400"
+            className="label text-grey-400"
           >
             ← Review Home
           </Link>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+          <span className="label text-grey-500">
             Shortlist size
           </span>
           <div className="flex gap-1.5">
@@ -130,9 +130,9 @@ export default function ReviewQueuePage() {
                 key={n}
                 type="button"
                 onClick={() => setShortlistSize(n)}
-                className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors ${
+                className={`label rounded-full border px-3 py-1 transition-colors ${
                   shortlistSize === n
-                    ? "border-gold/60 bg-grey-950/90 text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)]"
+                    ? "border-transparent font-bold text-ink insta-gradient-bg"
                     : "border-grey-700 text-grey-400 hover:border-gold/40"
                 }`}
               >
@@ -153,7 +153,7 @@ export default function ReviewQueuePage() {
           <>
             {shortlist.length > 0 && (
               <div className="space-y-2">
-                <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-400">
+                <h3 className="label text-grey-400">
                   Shortlist — top {shortlist.length} by Stage-2 score ({shortlist.length})
                 </h3>
                 <div className="space-y-3">
@@ -169,7 +169,7 @@ export default function ReviewQueuePage() {
                 <button
                   type="button"
                   onClick={() => setShowRest((s) => !s)}
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] text-grey-500 underline"
+                  className="label text-grey-500 underline"
                 >
                   {showRest ? "Hide" : "Show"} rest of pool — scored below the shortlist cutoff (
                   {restOfPool.length})
@@ -189,12 +189,12 @@ export default function ReviewQueuePage() {
 
       {reviewed.length > 0 && (
         <div className="space-y-3 px-6 pb-6">
-          <h2 className="font-display text-xl text-grey-300">Recently Reviewed</h2>
+          <h2 className="font-display text-lg text-grey-300">Recently Reviewed</h2>
           <div className="space-y-2">
             {reviewed.map((v) => (
               <Card key={v.id} className="flex items-center justify-between gap-4 py-3">
                 <div className="min-w-0">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                  <span className="label text-grey-500">
                     {v.account} · {formatViews(v.views)} views
                   </span>
                   <p className="mt-1 truncate text-sm text-grey-300">
@@ -203,7 +203,7 @@ export default function ReviewQueuePage() {
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <span
-                    className={`font-mono text-[10px] uppercase tracking-[0.15em] ${
+                    className={`label ${
                       v.status === "pushed" ? "text-gold" : "text-grey-500"
                     }`}
                   >
@@ -212,7 +212,7 @@ export default function ReviewQueuePage() {
                   {v.status === "pushed" && v.pushedTemplateId && (
                     <Link
                       href={`/library/videos/${v.pushedTemplateId}`}
-                      className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-400 underline"
+                      className="label text-grey-400 underline"
                     >
                       View live
                     </Link>

@@ -147,7 +147,7 @@ export default function AdminSubmissionsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-grey-950 text-grey-100 pt-24 pb-20">
+    <main className="min-h-screen text-grey-100 pt-24 pb-20">
       {isLoading ? (
         <div className="max-w-6xl mx-auto px-6 text-center">
           <p className="text-grey-400">Loading...</p>
@@ -160,9 +160,9 @@ export default function AdminSubmissionsPage() {
       ) : (
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-8">
-            <div className="flex items-center justify-between mb-2">
-              <h1 className="text-4xl font-bold tracking-tight">Review Submissions</h1>
-              <Link href="/" className="text-sm text-gold hover:text-gold/80 transition-colors">
+            <div className="flex items-center justify-between gap-4 mb-2">
+              <h1 className="text-2xl font-display">Review Submissions</h1>
+              <Link href="/" className="shrink-0 text-sm text-gold hover:text-gold/80 transition-colors">
                 ← Back Home
               </Link>
             </div>
@@ -170,14 +170,14 @@ export default function AdminSubmissionsPage() {
           </div>
 
           {/* Filter tabs */}
-          <div className="mb-6 flex gap-2">
+          <div className="mb-6 flex flex-wrap gap-2">
             {(["pending", "approved", "rejected", "all"] as const).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-4 py-2 text-sm rounded-lg border transition-colors capitalize ${
+                className={`px-4 py-2 text-sm rounded-full border transition-colors capitalize ${
                   filter === f
-                    ? "bg-gold text-grey-950 border-gold font-semibold"
+                    ? "border-transparent font-bold text-ink insta-gradient-bg"
                     : "bg-grey-900 text-grey-300 border-grey-700 hover:border-gold/50"
                 }`}
               >
@@ -193,7 +193,7 @@ export default function AdminSubmissionsPage() {
           ) : (
             <div className="space-y-4">
               {submissions.map((s) => (
-                <div key={s.id} className="bg-grey-900 border border-grey-700 rounded-lg p-6">
+                <div key={s.id} className="panel p-6">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
@@ -244,19 +244,19 @@ export default function AdminSubmissionsPage() {
                             value={rejectionReason}
                             onChange={(e) => setRejectionReason(e.target.value)}
                             placeholder="Reason for rejection (optional)"
-                            className="w-full px-4 py-2 bg-grey-800 border border-grey-700 rounded-lg text-grey-100 placeholder-grey-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50"
+                            className="field w-full"
                           />
                           <div className="flex gap-3">
                             <button
                               onClick={() => confirmReject(s.id)}
                               disabled={actingId === s.id}
-                              className="px-4 py-2 text-sm bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 rounded-lg transition-colors disabled:opacity-50"
+                              className="px-4 py-2 text-sm bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 rounded-full font-bold transition-colors disabled:opacity-50"
                             >
                               {actingId === s.id ? "Rejecting..." : "Confirm Reject"}
                             </button>
                             <button
                               onClick={() => setRejectingId(null)}
-                              className="px-4 py-2 text-sm bg-grey-800 hover:bg-grey-700 text-grey-100 rounded-lg transition-colors"
+                              className="btn-secondary btn-sm"
                             >
                               Cancel
                             </button>
@@ -267,13 +267,13 @@ export default function AdminSubmissionsPage() {
                           <button
                             onClick={() => approve(s.id)}
                             disabled={actingId === s.id}
-                            className="px-4 py-2 text-sm bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-500/30 rounded-lg transition-colors disabled:opacity-50"
+                            className="px-4 py-2 text-sm bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-500/30 rounded-full font-bold transition-colors disabled:opacity-50"
                           >
                             {actingId === s.id ? "Approving..." : "✓ Approve"}
                           </button>
                           <button
                             onClick={() => startRejecting(s.id)}
-                            className="px-4 py-2 text-sm bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-lg transition-colors"
+                            className="px-4 py-2 text-sm bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-full font-bold transition-colors"
                           >
                             ✕ Reject
                           </button>

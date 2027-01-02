@@ -34,7 +34,7 @@ export default function LibraryVideosPage() {
 
       <div className="space-y-4 px-6">
         <div>
-          <span className="mb-2 block font-mono text-sm font-bold uppercase tracking-[0.2em] text-white">
+          <span className="mb-2 block text-sm font-bold text-white">
             Type
           </span>
           <div className="flex flex-wrap gap-2">
@@ -53,11 +53,11 @@ export default function LibraryVideosPage() {
           type="button"
           onClick={() => setShowMore((v) => !v)}
           aria-expanded={showMore}
-          className="text-glow flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em]"
+          className="text-link flex items-center gap-2"
         >
           {showMore ? "Fewer filters" : "More filters"}
           {!showMore && style !== "All" && (
-            <span className="rounded-full px-2 py-0.5 text-white insta-gradient-bg">{style}</span>
+            <span className="rounded-full px-2 py-0.5 text-ink insta-gradient-bg">{style}</span>
           )}
           <span aria-hidden className={`transition-transform ${showMore ? "rotate-180" : ""}`}>
             ▾
@@ -66,7 +66,7 @@ export default function LibraryVideosPage() {
 
         {showMore && (
           <div>
-            <span className="mb-2 block font-mono text-sm font-bold uppercase tracking-[0.2em] text-white">
+            <span className="mb-2 block text-sm font-bold text-white">
               Style
             </span>
             <div className="flex flex-wrap gap-2">
@@ -82,12 +82,12 @@ export default function LibraryVideosPage() {
         <div className="mx-auto grid max-w-2xl grid-cols-4 gap-3">
           {filtered.map((t) => (
             <Link key={t.id} href={`/library/videos/${t.id}`}>
-              <Card className="flex flex-col gap-1.5 p-2">
-                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-gold">
+              <Card className="flex flex-col gap-1.5 rounded-2xl p-2">
+                <span className="label text-gold">
                   {t.format}
                 </span>
-                <div className="aspect-[9/16] w-full rounded bg-grey-800" />
-                <span className="font-display text-sm leading-tight">{t.title}</span>
+                <div className="aspect-[9/16] w-full thumb rounded-xl" />
+                <span className="font-display text-[13px] leading-tight">{t.title}</span>
               </Card>
             </Link>
           ))}

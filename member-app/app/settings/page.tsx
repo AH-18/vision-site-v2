@@ -22,7 +22,7 @@ export default function SettingsPage() {
           </Card>
         ))}
 
-        <button className="mt-6 w-full border border-grey-700 py-3 font-mono text-xs uppercase tracking-[0.2em] text-grey-300 transition-colors hover:border-gold hover:text-white">
+        <button className="btn-secondary mt-6 w-full">
           Log Out
         </button>
       </div>

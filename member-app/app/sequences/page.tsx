@@ -13,11 +13,11 @@ export default async function SequencesPage() {
 
       <div className="space-y-3 px-6">
         {sequences.map((seq) => (
-          <Link key={seq.id} href={`/sequences/${seq.id}`}>
+          <Link key={seq.id} href={`/sequences/${seq.id}`} className="block">
             <Card className="py-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl">{seq.title}</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-grey-500">
+                <h2 className="font-display text-lg">{seq.title}</h2>
+                <span className="label text-grey-500">
                   {seq.goal}
                 </span>
               </div>

@@ -27,7 +27,7 @@ export default function IdentityQuickView() {
         onClick={() => setOpen((v) => !v)}
         aria-label="View My Identity"
         aria-expanded={open}
-        className="fixed right-6 top-20 z-40 flex items-center gap-1.5 rounded-full border border-gold/60 bg-grey-950/90 px-3 py-2 text-gold shadow-[0_0_14px_rgba(225,48,108,0.35)] backdrop-blur transition-colors hover:border-gold hover:shadow-[0_0_20px_rgba(225,48,108,0.5)]"
+        className="btn-secondary btn-sm fixed right-6 top-20 z-40"
       >
         <svg
           width="16"
@@ -43,7 +43,7 @@ export default function IdentityQuickView() {
           <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z" />
           <path d="M9 21h6" />
         </svg>
-        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold">
+        <span>
           My Identity
         </span>
       </button>
@@ -54,11 +54,11 @@ export default function IdentityQuickView() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="glass-panel insta-gradient-shadow h-fit max-h-[60vh] w-full max-w-xs overflow-y-auto rounded p-4"
+            className="panel h-fit max-h-[60vh] w-full max-w-xs overflow-y-auto p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-lg">
+              <h3 className="font-display text-base">
                 My <span className="insta-gradient-text">Identity</span>
               </h3>
               <button
@@ -75,7 +75,7 @@ export default function IdentityQuickView() {
               <div className="space-y-3">
                 {answered.map((q) => (
                   <div key={q.id}>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-grey-500">
+                    <span className="label text-grey-500">
                       {q.label}
                     </span>
                     <p className="mt-0.5 text-sm text-grey-200">{brand[q.id]}</p>
